@@ -49,10 +49,34 @@ agglomeration.
 The paper runner fixes all 28 problem-specific domain grids in
 `run_paper.py`.  It defaults to three cold repetitions, a 300-second timeout,
 and early stopping for larger domains in the same algorithm/family series.
-Four typed sparse-interaction families, five properly coloured regular-graph
+Four cell sparse-interaction families, five properly coloured regular-graph
 configurations, Friends & Smokers, Academic Advising, ID2 Gene Regulation,
 the IMDB WorkedUnder FO2 fragment, and WebKB link classification are
-paper-only and do not extend the general catalog in `cases.py`.
+paper-only and do not extend the general catalog in `cases.py`.  The
+supplementary figures follow the same grouping: cell sparse-interaction
+families, all 19 combinatorial structures in one figure, and relational
+models.
+
+When three measurements are split across a complete two-repetition run and
+disjoint one-repetition runs whose union covers the same 336 cases, reproduce
+the paper aggregation and figures with:
+
+```console
+uv run python scripts/plot_paper_results.py \
+  benchmark-results/paper-core-additional-2x/results.csv \
+  --third-results \
+    benchmark-results/paper-core/results.csv \
+    benchmark-results/typed-sparse-interaction/results.csv \
+    benchmark-results/new-paper-cases/results.csv \
+    benchmark-results/paper-new-mln-additional-1x/results.csv \
+  --aggregate-csv benchmark-results/paper-aggregate-3x/results.csv \
+  --summary benchmark-results/paper-aggregate-3x/summary.json \
+  --figure-dir benchmark-results/paper-aggregate-3x/figures
+```
+
+The aggregator requires all three measurements to succeed before reporting
+their median.  It also validates case metadata, sample counts, exact result
+strings, and the expected 336-case coverage.
 
 The full runner defaults to `benchmark-results/`; the paper runner defaults to
 `benchmark-results/paper-core/`.  Use `--out` to choose a different location.

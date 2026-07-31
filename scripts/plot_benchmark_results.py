@@ -137,7 +137,7 @@ GROUPED_SCALING_CLASSES = (
         ),
     ),
     (
-        "Typed interaction graphs",
+        "Cell interaction graphs",
         tuple(
             (
                 title,
@@ -146,11 +146,11 @@ GROUPED_SCALING_CLASSES = (
                 "default",
             )
             for title, family in (
-                ("Typed path", "typed-path-relation-k8"),
-                ("Typed tree", "typed-tree-relation-k8"),
-                ("Typed cycle", "typed-cycle-relation-k8"),
+                ("Cell path", "typed-path-relation-k8"),
+                ("Cell tree", "typed-tree-relation-k8"),
+                ("Cell cycle", "typed-cycle-relation-k8"),
                 (
-                    "Typed asymmetric",
+                    "Cell asymmetric",
                     "typed-asymmetric-relation-k8",
                 ),
             )
@@ -651,9 +651,8 @@ def _plot_scaling_panel(
     timeout_s: float,
     algorithms: Sequence[str] = ALGORITHMS,
     lower_limit: float | None = None,
+    show_xlabel: bool = True,
     show_ylabel: bool = False,
-    partial: bool = False,
-    complete_statuses: bool = False,
 ) -> None:
     """Plot one runtime-by-domain family on an existing axis."""
 
@@ -689,14 +688,8 @@ def _plot_scaling_panel(
     failure_styles = {
         "timeout": ("v", "none", 18),
         "memory": ("X", "algorithm", 18),
-        "error": ("P", "none", 20),
-        "skipped-after-resource": ("d", "none", 14),
     }
-    visible_statuses = (
-        tuple(failure_styles)
-        if complete_statuses
-        else ("timeout", "memory")
-    )
+    visible_statuses = ("timeout", "memory")
     for algorithm in algorithms:
         algorithm_rows = [
             row for row in selected if row["algorithm"] == algorithm
@@ -738,27 +731,6 @@ def _plot_scaling_panel(
                     linewidths=0.8,
                     zorder=4,
                 )
-        if partial:
-            observed_domains = {
-                int(row["domain_size"]) for row in algorithm_rows
-            }
-            missing_domains = [
-                domain for domain in domains if domain not in observed_domains
-            ]
-            if missing_domains:
-                axis.scatter(
-                    [
-                        domain + x_offsets[algorithm]
-                        for domain in missing_domains
-                    ],
-                    [lower_limit * 1.12] * len(missing_domains),
-                    marker="d",
-                    s=14,
-                    facecolors="none",
-                    edgecolors=COLORS[algorithm],
-                    linewidths=0.7,
-                    zorder=4,
-                )
     if not selected:
         axis.text(
             0.5,
@@ -771,14 +743,15 @@ def _plot_scaling_panel(
         )
     axis.set_yscale("log")
     axis.set_ylim(lower_limit, timeout_s * 1.65)
-    axis.set_xlabel("Domain size $n$")
+    if show_xlabel:
+        axis.set_xlabel("Domain size $n$")
     if show_ylabel:
         axis.set_ylabel("Runtime (s)")
     axis.set_title(
         f"({panel_name}) {title}",
         loc="left",
         fontweight="bold",
-        fontsize=8.2,
+        fontsize=7.8,
     )
     axis.grid(True, which="major", axis="y", color="#D9D9D9", linewidth=0.5)
     axis.grid(True, which="minor", axis="y", color="#EEEEEE", linewidth=0.35)
@@ -836,7 +809,6 @@ def plot_scaling_results(
             timeout_s=timeout_s,
             algorithms=algorithms,
             show_ylabel=panel_index == 0,
-            partial=partial,
         )
     figure.legend(
         handles=_algorithm_legend_handles(algorithms),
@@ -867,19 +839,10 @@ def plot_scaling_results(
                     linestyle="none",
                     label="Memory limit",
                 ),
-                Line2D(
-                    [0],
-                    [0],
-                    color="#666666",
-                    marker="d",
-                    markerfacecolor="none",
-                    linestyle="none",
-                    label="Not run",
-                ),
             ],
             loc="lower center",
             bbox_to_anchor=(0.5, -0.015),
-            ncol=3,
+            ncol=2,
             frameon=False,
             handletextpad=0.35,
             columnspacing=1.2,
@@ -932,7 +895,6 @@ def plot_grouped_scaling_results(
                 timeout_s=timeout_s,
                 lower_limit=lower_limit,
                 show_ylabel=column_index == 0,
-                complete_statuses=True,
             )
             panel_index += 1
 
@@ -959,13 +921,11 @@ def plot_grouped_scaling_results(
             for marker, fill, label in (
                 ("v", "none", "Timeout"),
                 ("X", "filled", "Memory limit"),
-                ("P", "none", "Error"),
-                ("d", "none", "Skipped after limit"),
             )
         ],
         loc="lower center",
         bbox_to_anchor=(0.52, 0.006),
-        ncol=4,
+        ncol=2,
         frameon=False,
         handletextpad=0.35,
         columnspacing=1.1,
