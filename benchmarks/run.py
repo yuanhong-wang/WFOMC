@@ -18,11 +18,11 @@ import sys
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
-from fractions import Fraction
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Sequence
 
 import psutil
+from flint import fmpq
 
 from benchmarks.cases import BenchmarkCase, benchmark_case, benchmark_cases
 
@@ -810,7 +810,7 @@ def mark_correctness(rows: list[dict[str, object]]) -> None:
             continue
         try:
             values = {
-                Fraction(str(row["result"]))
+                fmpq(str(row["result"]))
                 / int(row.get("correction_divisor") or 1)
                 for row in successful
             }
@@ -834,7 +834,7 @@ def mark_correctness(rows: list[dict[str, object]]) -> None:
         try:
             for row in selected:
                 divisor = int(row.get("correction_divisor") or 1)
-                normalized.append(Fraction(str(row["result"])) / divisor)
+                normalized.append(fmpq(str(row["result"])) / divisor)
         except (ValueError, ZeroDivisionError):
             status = "unparseable"
         else:

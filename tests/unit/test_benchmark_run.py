@@ -293,3 +293,23 @@ def test_correctness_requires_overlap_and_normalizes_comparison_groups() -> None
     assert by_case["normalized"]["comparison_status"] == "match"
     assert by_case["direct"]["equivalence_status"] == "match"
     assert by_case["reduced"]["equivalence_status"] == "match"
+
+
+def test_correctness_parses_results_beyond_python_integer_digit_limit() -> None:
+    huge_result = "1" * 5000
+    rows = [
+        {
+            "case": "huge",
+            "algorithm": algorithm,
+            "status": "ok",
+            "result": huge_result,
+            "comparison_group": "",
+            "correction_divisor": 1,
+        }
+        for algorithm in ("boundary-profile", "fast")
+    ]
+
+    mark_correctness(rows)
+
+    assert {row["comparison_status"] for row in rows} == {"match"}
+    assert {row["matches_consensus"] for row in rows} == {True}
