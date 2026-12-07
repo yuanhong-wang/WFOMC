@@ -1,0 +1,6 @@
+type Person;
+guaranteed Person p[2];
+random Boolean B(Person);
+random Boolean Probe;
+parfactor Person X, Person Y. MultiArrayPotential[[1, 2, 1, 1, 1, 1, 1, 1]] (Probe, B(X), B(Y));
+query Probe;

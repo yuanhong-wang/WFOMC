@@ -86,6 +86,5 @@ profiles.
 
 ## References
 
-- `docs/plans/2026-07-16-boundary-profile-dp-design.md`
-- `reorder_wfomc/draft.tex`, “A Boundary-Profile Framework for WFOMC”
-- `new_WFOMC_with_notes/src/wfomc/tail_signature_opt27.py`
+- “A Boundary-Profile Framework for WFOMC”
+- [Native Boundary-Profile implementation](../../src/wfomc/algo/boundary_profile/)

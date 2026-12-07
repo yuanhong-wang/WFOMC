@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "source_label": "AAAI-27 BP-DP experiment sources (26\u201328 October 2026), integrated 13 November 2026",
+  "policy": "Historical raw evidence and original source files remain unchanged and external. Integrated hashes identify maintained code, never substitute for original experiment fingerprints.",
+  "excluded": [
+    "Generated result/model/log/class trees",
+    "Duplicate source-snapshot and *.snapshot.* copies except two explicit required Java fixtures",
+    "The superseded run_odsq_recovery.initial-executed.py snapshot",
+    "Historical reports, manifests and machine-specific launch records"
+  ],
+  "archived_sources": [
+    {
+      "source": "full-grid/launch.py",
+      "source_sha256": "1ba84f4001600d087eb3c834708fa3abddff16e83f0ee7ae4008eb23d6ecbc11",
+      "role": "historical-launch"
+    }
+  ],
+  "entries": [
+    {
+      "source": "analyze_odsq_results.py",
+      "target": "analyze_odsq_results.py",
+      "source_sha256": "4ecc0dfb7a57ad5fb94dbfbcad11319bc9efec14d6bc9a69fdcae7874d8c4f73",
+      "integrated_sha256": "4ecc0dfb7a57ad5fb94dbfbcad11319bc9efec14d6bc9a69fdcae7874d8c4f73",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "full-grid/analyze.py",
+      "target": "full-grid/analyze.py",
+      "source_sha256": "4d468425b1b36777080c0ea24204cc3a8c33836bf5f5bd2ae895bd3c8a425153",
+      "integrated_sha256": "4d468425b1b36777080c0ea24204cc3a8c33836bf5f5bd2ae895bd3c8a425153",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "full-grid/catalog.json",
+      "target": "full-grid/catalog.json",
+      "source_sha256": "4decdb50174b5ed63a52f74d2882159577e01ba95f25f1daa1405e70a8037639",
+      "integrated_sha256": "9b84f53d56ab67c7dc2b5dcf0cd64b95f410468b24b6497ae2d4cfd12aea6ebc",
+      "role": "config",
+      "modified": true
+    },
+    {
+      "source": "full-grid/census.py",
+      "target": "full-grid/census.py",
+      "source_sha256": "b63b391f87f20ebd8a7c77e4576b55d3e91a788e994006456723d864f5790c89",
+      "integrated_sha256": "b63b391f87f20ebd8a7c77e4576b55d3e91a788e994006456723d864f5790c89",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "full-grid/run_full_grid.py",
+      "target": "full-grid/run_full_grid.py",
+      "source_sha256": "77272db4d85ccede4bada27368528e0c3fb42ad1768ccece90f0b2e7426687fb",
+      "integrated_sha256": "77272db4d85ccede4bada27368528e0c3fb42ad1768ccece90f0b2e7426687fb",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "full-grid/status.py",
+      "target": "full-grid/status.py",
+      "source_sha256": "9ad7350e4d291abc97e85b4029522ff2e91f4f066a86d1223068bad44b45ac24",
+      "integrated_sha256": "9ad7350e4d291abc97e85b4029522ff2e91f4f066a86d1223068bad44b45ac24",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "full-grid/test_full_grid.py",
+      "target": "full-grid/test_full_grid.py",
+      "source_sha256": "48cef1bb7423b39e30a5f2f97b395dd58a007216f316b22f6b2ee78a9da1640d",
+      "integrated_sha256": "48cef1bb7423b39e30a5f2f97b395dd58a007216f316b22f6b2ee78a9da1640d",
+      "role": "test",
+      "modified": false
+    },
+    {
+      "source": "full-grid/test_fullgrid_analysis.py",
+      "target": "full-grid/test_fullgrid_analysis.py",
+      "source_sha256": "0d66dbb55016222e95db4c5cdde5424d6d71972d39437407e77796c6fced95c8",
+      "integrated_sha256": "0d66dbb55016222e95db4c5cdde5424d6d71972d39437407e77796c6fced95c8",
+      "role": "test",
+      "modified": false
+    },
+    {
+      "source": "full-grid/test_status.py",
+      "target": "full-grid/test_status.py",
+      "source_sha256": "fc571253f2990711dae31e45922c7d31e8361c5fe17289c2b3b7c367572f2549",
+      "integrated_sha256": "fc571253f2990711dae31e45922c7d31e8361c5fe17289c2b3b7c367572f2549",
+      "role": "test",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/CountAdapter.java",
+      "target": "lve-ljt-pilot-20261027/CountAdapter.java",
+      "source_sha256": "017c271fecf6cee8f8861bcee95c6f1617d00703117d29f7427d9bd1a9714d8a",
+      "integrated_sha256": "017c271fecf6cee8f8861bcee95c6f1617d00703117d29f7427d9bd1a9714d8a",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/additional-smoke/colour2.blog",
+      "target": "lve-ljt-pilot-20261027/additional-smoke/colour2.blog",
+      "source_sha256": "79ca9e6e703ffc5228a40d096c4d3b52bf8d08f4c7a7d90022ec753115c5786a",
+      "integrated_sha256": "79ca9e6e703ffc5228a40d096c4d3b52bf8d08f4c7a7d90022ec753115c5786a",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/additional-smoke/test_colour2_smoke.py",
+      "target": "lve-ljt-pilot-20261027/additional-smoke/test_colour2_smoke.py",
+      "source_sha256": "184e52e02c3c0ede8e55cdb716714d9ce546a593d1deed6e72fceff9497cc9d8",
+      "integrated_sha256": "0bef24557c2fbbaebf9abfd16d2e1b4b37be34a915ac3165421acb2198fb3d8f",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/analyze_pilot.py",
+      "target": "lve-ljt-pilot-20261027/analyze_pilot.py",
+      "source_sha256": "83d7aaed6df45607e777afffd5fdc14d11db888e4c8bc5f5d34165d023b4b604",
+      "integrated_sha256": "387891cb738421e7eeb5e01c4bfc7188718c12e12780eecaa73f9b0ca3818e0f",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/bp_worker.py",
+      "target": "lve-ljt-pilot-20261027/bp_worker.py",
+      "source_sha256": "4357afa264fb9cc1ee5f2b958a34b3f6c272d2908443f5dae9f508550a0c44ea",
+      "integrated_sha256": "cdb3b034f7dc8e1e122cc1a4e5b329e232a0c1e6d72b76bcdd0132b2bbb3d40e",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/CategoricalPartitionAdapter.java",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/CategoricalPartitionAdapter.java",
+      "source_sha256": "7bccc6e8e40e440eac2758fca0830e7131f720cd5c533aafa22f8e3227586c68",
+      "integrated_sha256": "7bccc6e8e40e440eac2758fca0830e7131f720cd5c533aafa22f8e3227586c68",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/CategoricalWidthTrace.java",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/CategoricalWidthTrace.java",
+      "source_sha256": "7dd844e6ec630395950b0dc7e9e0d902861c77a02a6837a1bc16922f2bcca3ec",
+      "integrated_sha256": "7dd844e6ec630395950b0dc7e9e0d902861c77a02a6837a1bc16922f2bcca3ec",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n2.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n2.blog",
+      "source_sha256": "a3fba27d6f32c03e9dbc3ca064b754a0f6ce662d1c41a6c9097edeb47d85cc00",
+      "integrated_sha256": "a3fba27d6f32c03e9dbc3ca064b754a0f6ce662d1c41a6c9097edeb47d85cc00",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n3.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n3.blog",
+      "source_sha256": "261714d1dcd9e12fa117a235d9aeea5715331f94585e44a0f133fcf3054fafa4",
+      "integrated_sha256": "261714d1dcd9e12fa117a235d9aeea5715331f94585e44a0f133fcf3054fafa4",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n4.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n4.blog",
+      "source_sha256": "8b89e11c0847310e866162bd8e03897c8aca652224f4f9001c48f16aba6e0df9",
+      "integrated_sha256": "8b89e11c0847310e866162bd8e03897c8aca652224f4f9001c48f16aba6e0df9",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n5.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n5.blog",
+      "source_sha256": "14227bedb77945227f6491d146a8de7c4a2add2129eae7399a10c4f071b94d86",
+      "integrated_sha256": "14227bedb77945227f6491d146a8de7c4a2add2129eae7399a10c4f071b94d86",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n6.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n6.blog",
+      "source_sha256": "e0843415feb1f746422f0153c0c821fe9e8454f978af703c29de1834ae008ea2",
+      "integrated_sha256": "e0843415feb1f746422f0153c0c821fe9e8454f978af703c29de1834ae008ea2",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n8.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/cycle-n8.blog",
+      "source_sha256": "45c21849be0befad0f1836f03898b4f3d5f91efe26a3350c93a76cd28f10194d",
+      "integrated_sha256": "45c21849be0befad0f1836f03898b4f3d5f91efe26a3350c93a76cd28f10194d",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n2.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n2.blog",
+      "source_sha256": "02a9c621feb0908447bb52985c5d6477fef95599dfb7bb071577d36a798df0ad",
+      "integrated_sha256": "02a9c621feb0908447bb52985c5d6477fef95599dfb7bb071577d36a798df0ad",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n3.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n3.blog",
+      "source_sha256": "8819c30988dc2f38bd3118917f30b42b183727b07224fd56d8bd2737d4a1a123",
+      "integrated_sha256": "8819c30988dc2f38bd3118917f30b42b183727b07224fd56d8bd2737d4a1a123",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n4.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n4.blog",
+      "source_sha256": "6dbdeb2bea880e56c4fdd3c92b24ee8df74adec1d1bbaea217126dcd8a455411",
+      "integrated_sha256": "6dbdeb2bea880e56c4fdd3c92b24ee8df74adec1d1bbaea217126dcd8a455411",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n5.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n5.blog",
+      "source_sha256": "4e1f809e06d0bc6f1002cab37f4c3a289c22856e36d22cc22b89bcbf1838c421",
+      "integrated_sha256": "4e1f809e06d0bc6f1002cab37f4c3a289c22856e36d22cc22b89bcbf1838c421",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n6.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n6.blog",
+      "source_sha256": "66e95837fc6cadfa5adfec12f66bbb8db72c148c4e9f1660b37eb44706e31729",
+      "integrated_sha256": "66e95837fc6cadfa5adfec12f66bbb8db72c148c4e9f1660b37eb44706e31729",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n8.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/path-n8.blog",
+      "source_sha256": "d66c5dcf0b89e3b413fab8767f504aa103a5d16882bb78ff7f96a92e4bc55174",
+      "integrated_sha256": "d66c5dcf0b89e3b413fab8767f504aa103a5d16882bb78ff7f96a92e4bc55174",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n2.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n2.blog",
+      "source_sha256": "888bd7df669c3d1408b26c01c18025038cd50f6146cdb880ff0e127b2ab7cac3",
+      "integrated_sha256": "888bd7df669c3d1408b26c01c18025038cd50f6146cdb880ff0e127b2ab7cac3",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n3.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n3.blog",
+      "source_sha256": "e85ef742986c0c5140e9a283743a3e17ae2659facee18c15d770e6c695ef9900",
+      "integrated_sha256": "e85ef742986c0c5140e9a283743a3e17ae2659facee18c15d770e6c695ef9900",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n4.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n4.blog",
+      "source_sha256": "44cadd01c8b5561d45dc00b6412500d297a5be60041ce07dc473d1a31b7e8af5",
+      "integrated_sha256": "44cadd01c8b5561d45dc00b6412500d297a5be60041ce07dc473d1a31b7e8af5",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n5.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n5.blog",
+      "source_sha256": "304d4cb033e15e9832943682723db774160182c31b1763a16821dfa75c34467a",
+      "integrated_sha256": "304d4cb033e15e9832943682723db774160182c31b1763a16821dfa75c34467a",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n6.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n6.blog",
+      "source_sha256": "d130a4933e38155dccd3f3694ee4013243288a2ab5d0f07b77144ce9ab46a5e5",
+      "integrated_sha256": "d130a4933e38155dccd3f3694ee4013243288a2ab5d0f07b77144ce9ab46a5e5",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n8.blog",
+      "target": "lve-ljt-pilot-20261027/categorical-width-audit-20261028/models/tree-n8.blog",
+      "source_sha256": "6f4cd70e41bb400a23c0c097d955331e70458752a764216a91b75eb3e47ecc11",
+      "integrated_sha256": "6f4cd70e41bb400a23c0c097d955331e70458752a764216a91b75eb3e47ecc11",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/direct-partition-check-20261028/JdiNoProbeWidthTrace.java",
+      "target": "lve-ljt-pilot-20261027/direct-partition-check-20261028/JdiNoProbeWidthTrace.java",
+      "source_sha256": "dca892e31e9047e722b7ee21954a24a984f86148b01080ad1cbc036a81c0450b",
+      "integrated_sha256": "dca892e31e9047e722b7ee21954a24a984f86148b01080ad1cbc036a81c0450b",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/direct-partition-check-20261028/NoProbePartitionAdapter.java",
+      "target": "lve-ljt-pilot-20261027/direct-partition-check-20261028/NoProbePartitionAdapter.java",
+      "source_sha256": "092b7e201a814f9a5fe02d6b958242cfbebc454c9ca86baa593bb49441e95c7e",
+      "integrated_sha256": "092b7e201a814f9a5fe02d6b958242cfbebc454c9ca86baa593bb49441e95c7e",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n2.blog",
+      "target": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n2.blog",
+      "source_sha256": "1e6b374fb654b455e3d8e5759a944f1c838352f058345918969bf3346e8394f6",
+      "integrated_sha256": "1e6b374fb654b455e3d8e5759a944f1c838352f058345918969bf3346e8394f6",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n4.blog",
+      "target": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n4.blog",
+      "source_sha256": "acfbfbd52186b2d623019743d62b387b4c8464ae90bb0d4257dbbed32eeded24",
+      "integrated_sha256": "acfbfbd52186b2d623019743d62b387b4c8464ae90bb0d4257dbbed32eeded24",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n8.blog",
+      "target": "lve-ljt-pilot-20261027/direct-partition-check-20261028/models/path-n8.blog",
+      "source_sha256": "eb2a88d0d600e9244e40035d333e7c20b96c5770290d8ee30feb37e74ffebdc3",
+      "integrated_sha256": "eb2a88d0d600e9244e40035d333e7c20b96c5770290d8ee30feb37e74ffebdc3",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/results/CountAdapter.java",
+      "target": "lve-ljt-pilot-20261027/fixtures/encoding-scout/CountAdapter.java",
+      "source_sha256": "017c271fecf6cee8f8861bcee95c6f1617d00703117d29f7427d9bd1a9714d8a",
+      "integrated_sha256": "017c271fecf6cee8f8861bcee95c6f1617d00703117d29f7427d9bd1a9714d8a",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/pair-marginalized-no-constraint-scout/source-snapshot/InspectRange.java",
+      "target": "lve-ljt-pilot-20261027/fixtures/joint-range/InspectRange.java",
+      "source_sha256": "e8b1266ffe5a9d2c6b3d35f7cdd00a6839786f24be607b0308b3151b8ad68acf",
+      "integrated_sha256": "e8b1266ffe5a9d2c6b3d35f7cdd00a6839786f24be607b0308b3151b8ad68acf",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/FsDiagnosticAdapter.java",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/FsDiagnosticAdapter.java",
+      "source_sha256": "9214a2c82f4de859cdef97549449ea198d95773c5eba6edf181a86d788c6975e",
+      "integrated_sha256": "9214a2c82f4de859cdef97549449ea198d95773c5eba6edf181a86d788c6975e",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/GroundVerificationAdapter.java",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/GroundVerificationAdapter.java",
+      "source_sha256": "bfa0ad096e8b4c7df56a42f3899eebb55374d0ca865c4f88fbedc9e4b31e16dc",
+      "integrated_sha256": "bfa0ad096e8b4c7df56a42f3899eebb55374d0ca865c4f88fbedc9e4b31e16dc",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/analyze_fs.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/analyze_fs.py",
+      "source_sha256": "e11b0da17d54b901ac986281b0d55dd22ec93b204392cf03af724a02f1df4fe3",
+      "integrated_sha256": "bdc2484c2edec2be0f668e2dd68b7db36b2e04b4e3067f97ecb22bcd54a3b18c",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/analyze_fs_diagnostics.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/analyze_fs_diagnostics.py",
+      "source_sha256": "48310ffcbfd9494dc7819382c6fb21d9126ce2bac5fab8e1988042da509dac08",
+      "integrated_sha256": "ccedf2e60debf2d33b022d4dbf8f1b31ed0afa7bbd366729790729bd398daa0c",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/pair_marginalized_semantics.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/pair_marginalized_semantics.py",
+      "source_sha256": "cc5ac6f035ebd62df6a8b856fdab096fda6b8d2189aae806fb7a2d87cfe816fe",
+      "integrated_sha256": "a797631e4ff3a60b001ed70a34816ecc93f90b292348fd8198b5b5b203448cb5",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_alpha1_control.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_alpha1_control.py",
+      "source_sha256": "c011c831220050278f92ce00370a815bdc566449abb5fc428a35ca3be4c0ce8c",
+      "integrated_sha256": "2d5f15d0627ddbf76393e9e810616a6acb43c859bfad6a57b91fb3957efb6f69",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_encoding_controls.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_encoding_controls.py",
+      "source_sha256": "73858e287c9253ce1213a04f58dcb8c079c74199961f751518fba11c1ac39fb3",
+      "integrated_sha256": "47f33e13da633c8e04774b848a9006c19e3944e607cd120596c0d4f04ac4f3ed",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_fs_diagnostics.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_fs_diagnostics.py",
+      "source_sha256": "41a29244c2c5791aa117d96db76d0c5ad9a7bbe514b1698b296f64c2001bb280",
+      "integrated_sha256": "cb5c2ea04d66311813a4ffb23dd5eaba7e7f70c35e3321a8894d09e14d5e20ef",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_fs_signed.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_fs_signed.py",
+      "source_sha256": "04293f718fe848f1d53a916669f7926bba2bde5987809430b30b19e4da9097a4",
+      "integrated_sha256": "c9d0281ba0b8d5f0a9438b198dd17ed2a142941d88051f182fb607d46d0818ab",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_pair_marginalized.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_pair_marginalized.py",
+      "source_sha256": "5976ce0963fb331db6011bf79089b064ceb9c882d461dbe145efedee203d3f86",
+      "integrated_sha256": "a27a8c0bde0b6c0b41aeb04dc02e6ef9fef19bbe3dc1b2d53bed25c8bb536f33",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_pair_scaling.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/run_pair_scaling.py",
+      "source_sha256": "3ff1dba427fcb6acecda121026310faf11068f059926ea30ffcb00e4c2da5746",
+      "integrated_sha256": "f448ba1b3dcdb1b788241f707b63a3d06e2ada1d9c1740bbd25f73257cc78f1b",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/signed-toy.blog",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/signed-toy.blog",
+      "source_sha256": "0c88d3df8a1804b8f7a6bde9f2efacd2780405de015b7575cd2c98404174a79b",
+      "integrated_sha256": "0c88d3df8a1804b8f7a6bde9f2efacd2780405de015b7575cd2c98404174a79b",
+      "role": "fixture",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_fs_diagnostics.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_fs_diagnostics.py",
+      "source_sha256": "84f2811d9e4fc3ee9869662395b8b7f506acd326d4aff303ef93b9b9a5e31dd8",
+      "integrated_sha256": "c78bbe495aeec972cf4864842156693b309abb37de3711c1bf15d5bdf375f722",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_fs_signed.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_fs_signed.py",
+      "source_sha256": "ba876c9219c8e8df1a4d4cc176cd5d8b0980a79b601c124d00f16d68de7e4632",
+      "integrated_sha256": "5d6efbd28646ff20d96b2fae1b7ecb862ae9b262681fdd1ffed8e5daa2bbf14c",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_pair_marginalized.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/test_pair_marginalized.py",
+      "source_sha256": "37f9816ec8de40ee9b6944f04d6d22c541c18dafca83ce20bb2c1147e2b26324",
+      "integrated_sha256": "836b5fea23a52cc0d980ad8f2081b998a46feb2371fea6d93024a7811395b6d4",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_ground_ve.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_ground_ve.py",
+      "source_sha256": "0be26027e3e31a1759a98ef7cec965f4fbdce2a4537d103cedd34587c0b3aa74",
+      "integrated_sha256": "800beff50e685a34c648f6914e20139b49030ecfa96b63c8a85df3fac4099649",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_ljt_alpha.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_ljt_alpha.py",
+      "source_sha256": "83fd26f2e89efd0d2fff1c7bd78a3b29fb69a7f46f79a27cfe47369880b8e1e0",
+      "integrated_sha256": "14880fc90fbcd43708ba4446dc92d3771eed86aa3b8b8008a795e2a669960541",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_signed_semantics.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_signed_semantics.py",
+      "source_sha256": "d4e2af17b6b03b38657a57f62e2402204a7dc91361d5c8ebae3e992632689e2f",
+      "integrated_sha256": "a271a4c695440a9ff77779934c83a10a9a71bce4c7b6ab1990a01a17d79d8aa5",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_signed_toy.py",
+      "target": "lve-ljt-pilot-20261027/fs-signed-skolem-20261027/verify_signed_toy.py",
+      "source_sha256": "21dcd0831a5bc3e302dafbaee05abaad14b184c76632408b93224145ffa3dbde",
+      "integrated_sha256": "7663cb10cf5f7c7629f1c8bd25c17bbb45ab21c5de9df2afa126c472c589f16d",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/imdb-pilot/bp_imdb_worker.py",
+      "target": "lve-ljt-pilot-20261027/imdb-pilot/bp_imdb_worker.py",
+      "source_sha256": "c1b13486b79e12dfbf45e20244d811307c090015d5f6142cf16cb791818f1714",
+      "integrated_sha256": "04d16a58213e849a944ca2008b95ae951f7b4ad53d2dcb0ab484ce7bf926855d",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/imdb-pilot/run_imdb_pilot.py",
+      "target": "lve-ljt-pilot-20261027/imdb-pilot/run_imdb_pilot.py",
+      "source_sha256": "1362fb703f27d26c5a14eff8bf98d874371c08048df3e3bf805909378535a485",
+      "integrated_sha256": "768fda3adfc791b70012135f38a0a0865473a8e3b2f1db1550305529e87b0c63",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/imdb-pilot/test_imdb_pilot.py",
+      "target": "lve-ljt-pilot-20261027/imdb-pilot/test_imdb_pilot.py",
+      "source_sha256": "b3f20f8b6f1dd9498151c136795010c8c2e453905ac3e0ad2c19c95acac2c7d4",
+      "integrated_sha256": "f3f721d49f6da8bf660d7fb46e653b82266842396d0c3d1ccd2c8fcea002d5f7",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/lifted-width-audit-20261028/JdiWidthTrace.java",
+      "target": "lve-ljt-pilot-20261027/lifted-width-audit-20261028/JdiWidthTrace.java",
+      "source_sha256": "86489622a364a153ea0cc84e21f931360b0cf0b82b4d7e387e9cb2019b4710e4",
+      "integrated_sha256": "86489622a364a153ea0cc84e21f931360b0cf0b82b4d7e387e9cb2019b4710e4",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/run_academic_pilot.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/run_academic_pilot.py",
+      "source_sha256": "98854bf7003d7c0e18454d6c6fef8f7acabde948598cd84bd83cc5cedb43f29e",
+      "integrated_sha256": "3059d8e87f9ce06fd701710c33f9c40d8e00b42d30e16585e1df532f90d7bce6",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/run_collapsed_pilot.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/run_collapsed_pilot.py",
+      "source_sha256": "ef72bbff822df9541b23fb5ba724086b85235a877365d7b9dfdc81f39a0c2fdc",
+      "integrated_sha256": "e9b59b4513174d05addd2973dbd408e85f7465daa8ff5592528dcaf53969579c",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/test_academic_pilot.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/academic-advising/test_academic_pilot.py",
+      "source_sha256": "e8ce9a7423543aca849c0447ecfca16e78bbcae170c4a7f328ddd81b213de01e",
+      "integrated_sha256": "c657a57120b29190580fc21aac4e2afbdaef461a9a9dd28228f329e9af3950e7",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/analyze_id2.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/analyze_id2.py",
+      "source_sha256": "cf33a49a7cf7bb177bcade7ab7388df5bdc85c0e17c073c2f7382aab5e936bac",
+      "integrated_sha256": "164bcc04a6729af592a714061a014eca9545d4e478b23bbca4c7446a08bc929e",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/run_heap_sensitivity.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/run_heap_sensitivity.py",
+      "source_sha256": "f6cd12416e2ccfcabe47eae9e1afa1616655baf503da7a51e55dc54614c0f4cf",
+      "integrated_sha256": "5d8c90b7c621ba99c7948c9b56209eb3ab0585c8bd64fc7b537411857882ab94",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/run_id2.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/run_id2.py",
+      "source_sha256": "ab8988cc5cad180f3cafb8980e08a08ee6d2fb3dea4590249a3794847ecc951d",
+      "integrated_sha256": "6a1aa43537e29415d8be65e66dc28d0358943366fccd8b265a5f2369ee4e2c4e",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/test_id2.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/id2-gene-regulation/test_id2.py",
+      "source_sha256": "1e869cf8e48409c0680f30797fe7c15bc3ef9a5095b2c6272fe3c947e3e2d898",
+      "integrated_sha256": "263dc44b9ccabf74798c09775058eb396dd058c68c20715b27b4b1939d3485d7",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/bp_worker.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/bp_worker.py",
+      "source_sha256": "62076d715180e53c2694b38420cbdf80de78675bf12f5f2e5ca88d95ba37bc63",
+      "integrated_sha256": "6f4e99578e0cef3544ecde9f17151f7a9b53f226972a3fe7f2656dbfdcf8d9e1",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/run_webkb.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/run_webkb.py",
+      "source_sha256": "d727350bc1fe463b1c8b11ae5be284f8ad65e44ebacaddeb11e75af54fb22c7c",
+      "integrated_sha256": "6b44cb721a973c9b4eff6d279ebd876199d952b478c34f4cb601130530cba847",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/test_webkb.py",
+      "target": "lve-ljt-pilot-20261027/other-models-20261027/webkb-link-classification/test_webkb.py",
+      "source_sha256": "198c4e5f1ae150fac414da50340af92c2f7abc74d64c81c2a1d0f8e5816a3af8",
+      "integrated_sha256": "dda6d57b181f261914e60bfca916b44d404be2cf272509ada03f0404b6d6094d",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/analyze_direct.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/analyze_direct.py",
+      "source_sha256": "41798ff97f646ba28dff39c15a87999724947005c80748a10f3c9c55b627165b",
+      "integrated_sha256": "14910abd9c766e1cf34bd6036b67543f67b6abb143bc7c9ea202d61caee17ce7",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/direct_models.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/direct_models.py",
+      "source_sha256": "3ef65d95264bd3a8612dca0767ff80b916933dbf3de5db4fa067ac64c471bc0e",
+      "integrated_sha256": "4ac35e8524c4034b13c1dc17bf18f32befe7ff0ccd5c11229c0307e80db0b629",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/direct_reference.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/direct_reference.py",
+      "source_sha256": "e6dc2535678e32da87c67b59c98aa652fe0ce066a75468327ec1a3ef56deeee2",
+      "integrated_sha256": "923cfe9b6b70271e20b964916059e874279a6e9a7678d97461baef496aff32ce",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/folded_models.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/folded_models.py",
+      "source_sha256": "d3fb6d57e83c92e59259c2b3035e1909ce79ee1e151fcf3fb165b797d5efd42a",
+      "integrated_sha256": "9c8c56044078a1c333d1dd5689bbb80a87a7b0c9bcb18ea20bc1967ef35531df",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/grid.json",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/grid.json",
+      "source_sha256": "ba367808a12d6e702e5f214d587e5bf85940bca18df3d6987ba33901a84eedef",
+      "integrated_sha256": "ba367808a12d6e702e5f214d587e5bf85940bca18df3d6987ba33901a84eedef",
+      "role": "config",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/operator-audits/quiet-after-only/QuietCounterAdapter.java",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/operator-audits/quiet-after-only/QuietCounterAdapter.java",
+      "source_sha256": "1d3f1f5d92ab24128126aca4bf4c40b8f41d8f35a40cebc41bb9bf9146bd7fad",
+      "integrated_sha256": "1d3f1f5d92ab24128126aca4bf4c40b8f41d8f35a40cebc41bb9bf9146bd7fad",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/run_direct_relational.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/run_direct_relational.py",
+      "source_sha256": "c55daa6b9a59b31e97e19c89d4609e2d3a0ff75797bfb40fd415b9bf88afad92",
+      "integrated_sha256": "042b82bde56c69d964ad4ba324f489d552d9afa89068e1e1f64b8bdd3be09801",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/run_folded_lve.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/run_folded_lve.py",
+      "source_sha256": "482d13823c0bfab1c38301f2e971ebe8a64be36876d00b9798f0340c0e9ed559",
+      "integrated_sha256": "a695019c94777af00512710c3027cf1051b4f48ebecf92aa12dcef3fb2c4a209",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_models.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_models.py",
+      "source_sha256": "102e04980b0390c4ad97082884b948e272229925659b1ff1eff5904d813ae0e7",
+      "integrated_sha256": "46db0b2b0b582234e63619d4cd4decf2e29b5aa15d2cf1649131682fcade2856",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_reference.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_reference.py",
+      "source_sha256": "5ef8c4b33e8637e5d46c440338d7c026ecb04e5f9d9d1d58ce0ee4d40941e9ca",
+      "integrated_sha256": "250cfc1f6a27132b6ccb92714fdd7d91620b0f4c6f20b30bb933749478f758ab",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_relational.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/test_direct_relational.py",
+      "source_sha256": "feab6410e1ff17791d21616ee5c7bf42996dc0bd74c7374a7b4098b5bc5d0152",
+      "integrated_sha256": "6731271f336720f61621c85f9fcd1cf2ca431661e821ef5ce78a7470be6a62b8",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/test_folded_lve.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/test_folded_lve.py",
+      "source_sha256": "eab283303704c71eca025fc54e8bd0f6223b47d13d6c278109223c3531957075",
+      "integrated_sha256": "1f132824aab3cbfd3bda3dc7e3311dd0670be08be1f7b1682c2e326806a42675",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/relational-direct-20261027/test_folded_models.py",
+      "target": "lve-ljt-pilot-20261027/relational-direct-20261027/test_folded_models.py",
+      "source_sha256": "b40f627e52e733ba2b31630e769cc87bb19561d9a5557b361c327d986230baca",
+      "integrated_sha256": "39d510474d68d988e7b33ec81b102b82eb10b6859c08a68c4d93d8e5ada67f9f",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/bp_asymmetric_worker.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/bp_asymmetric_worker.py",
+      "source_sha256": "e290435b525d0ebdf604c555a998b0e2f0db3c4e0e13fbbf2f7940094d26cad6",
+      "integrated_sha256": "fe761bd771d1d44139832b00a744ea8cd7233d1390730017bdb4a184e45989e7",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/input_spec.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/input_spec.py",
+      "source_sha256": "3f0b93360f991c481f1d374b224db84c2420191a1734f9c8dd434caad7ddcb3b",
+      "integrated_sha256": "0771fc600455d3b5f654fb3d798a38dcef5205ef5a014d60015da9af7faa7dd7",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/run_asymmetric.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/run_asymmetric.py",
+      "source_sha256": "249f4c22b389911abb1e18a27bf432227314618313560e75e94cc9cf145b2f02",
+      "integrated_sha256": "71fb7df25a417197bcce6b52750bf3ed75fd539d6ac14ef211aee6d16c022973",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/test_asymmetric.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/asymmetric-and-feasibility/test_asymmetric.py",
+      "source_sha256": "d5d0485471e5af04872d5453345ac0dc6953d99169dfda90c7273fe82675ce6c",
+      "integrated_sha256": "e71a466b3a9ca06408a1181054fe2785b59427bad844fbddbe1252542c0758fb",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-counted/run_counted.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-counted/run_counted.py",
+      "source_sha256": "7dd17f6c692b4e700d28fc052f66c4a11b053e97235ca28615289a28c6053024",
+      "integrated_sha256": "eb03c0b6206d89decb995eb40ee071a31df90dd038845c335d5d468fb9bb6681",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-counted/test_counted.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-counted/test_counted.py",
+      "source_sha256": "391c172bea3dafb63cf49b6420b7b91b224f07c4d9fc776406543241fabe368b",
+      "integrated_sha256": "a53c5f496d524733c8a2bf558dcdd18431c1123ab90a2e114f88615329d39821",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/heap-3g-control/run_controls.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/heap-3g-control/run_controls.py",
+      "source_sha256": "a76a1588ab08dc809e4b175b19efc42d473b0f24b551bb754de44c5abc091dce",
+      "integrated_sha256": "569c37607520e81a9e235927803c408d572028074a1b96623c0ec8798a6e6c9d",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/heap-3g-control/test_controls.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/heap-3g-control/test_controls.py",
+      "source_sha256": "d9d647277a9c45184ff85cbfc1cd54fc41740e86e335a162646d559acf4be083",
+      "integrated_sha256": "e6681e4d68abc4149bd3508a8c9552a1d168e999a971c870fb39b4019cf6601c",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/run_cardinality.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/run_cardinality.py",
+      "source_sha256": "f039afea6f3e2a59485f8c426a6a538bd09c62707807aab06f4844311399f765",
+      "integrated_sha256": "f3a225307ff1c9c0c0c246243d4206707654701eb0345fa9b80144b600ac636e",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/test_cardinality.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/cardinality-grounded/test_cardinality.py",
+      "source_sha256": "ff20e8f213b613e3922ac9bc796cc30aa9c22904e38a85e8f4b6bf25d576f1e5",
+      "integrated_sha256": "de282101eb885d1346195bc00180ec736d2198691ba025ac8f570a82382710e9",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/InspectNativeTables.java",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/InspectNativeTables.java",
+      "source_sha256": "f7ff46f35d460a2f78cd77a5dec9dcc64efc58a433bdb2322acfd0334174b5ab",
+      "integrated_sha256": "f7ff46f35d460a2f78cd77a5dec9dcc64efc58a433bdb2322acfd0334174b5ab",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/analyze_existential.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/analyze_existential.py",
+      "source_sha256": "4db697a7cb039ca38d1d9ddd2ec6ebc7109508047a3243d6feb0aca569980a88",
+      "integrated_sha256": "3b1e106513da768d4307ccbd51b2a9a3bf71be4aaa333108b27c06c09dc082ba",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/heap-3g-control/run_control.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/heap-3g-control/run_control.py",
+      "source_sha256": "678b56f0d78b39711d3d50636101ea3aa80880130cd31d3248429806509088be",
+      "integrated_sha256": "d8afe584ee8a471216d7cbd08b2fd83db9536e8ce479b93c76ce3257c65021e9",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/heap-3g-control/test_control.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/heap-3g-control/test_control.py",
+      "source_sha256": "86ed290574b82b3e9709b680178579aa0bda2c6f0926842f707edc8dab2d9313",
+      "integrated_sha256": "6a244278091cccd386a9a71d9670d59f38dad3496e3107f99c48b8f67b0b7472",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/run_existential.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/run_existential.py",
+      "source_sha256": "47740aef72ed36c47d59e94e1e6c2626882bd10fbabe86e0652e94aa93e87830",
+      "integrated_sha256": "37e6a708718887155b68eeaeaf06387e201a7a2272d710d1695de0f582b6b4d2",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/test_existential.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/existential-models/test_existential.py",
+      "source_sha256": "e0b9f8a0027f67395215e56ad472f2473d8d1a2ca44554f4e73d10bc4c46c5cc",
+      "integrated_sha256": "b8d2b4e20ca512f95b0289a7d04c1ad2a871342b09aa4d95caf6aac43cecd1ff",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/proper-colouring/run_proper_colouring.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/proper-colouring/run_proper_colouring.py",
+      "source_sha256": "10fa76afdb7fec5d2e52c7cbd57af82802d3bd355983f6bbe9d4be0bf7481fcd",
+      "integrated_sha256": "85802e853ddc6a711dd48c94ab003a75344ef9980532933f27691760c3676050",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/remaining-models-20261027/proper-colouring/test_proper_colouring.py",
+      "target": "lve-ljt-pilot-20261027/remaining-models-20261027/proper-colouring/test_proper_colouring.py",
+      "source_sha256": "d684c64f9cd624714556d982c70037a6e25cc97f5fc8c59fd61174ef111a89bd",
+      "integrated_sha256": "1f61d71dd415e0775b15fc887288a21507ad82a4210ec3dd62a28b3ff85b3c5b",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/run_pilot.py",
+      "target": "lve-ljt-pilot-20261027/run_pilot.py",
+      "source_sha256": "71faf87746e90a7fd515e123027b9159dab58f5e425d4fd5ac98e1c545a2e7be",
+      "integrated_sha256": "1efd12b63bbc4450cfbf52af36ded20591f27a065f1833b2e1bd916454074b9b",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/run_bp_repetitions.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/run_bp_repetitions.py",
+      "source_sha256": "f58682a94c1e35048262dfabc9b18f3459e78f90ba7337af786f8601a9f246fd",
+      "integrated_sha256": "5d5a3b8456208a08f53f8e3872f39e95eda29b17f8ed9b105fc2e945317f1b27",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/run_bp_scout.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/run_bp_scout.py",
+      "source_sha256": "b9383ba74a0e6022c49c19dd1bc821e317735ae197eb0c73a01d87d4e9ffc1ec",
+      "integrated_sha256": "7ff9968b63a28091c5fb66ceba528f60c5beb3ac545288c28c537dd39b8492d9",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/test_bp_scout.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/bp-scout/test_bp_scout.py",
+      "source_sha256": "bb35d938649e74859cb02b56e572dc743352690b00d675ad85dd910a859ef45e",
+      "integrated_sha256": "6c56ae81d96af7ec238be53fb6636fcb307126d8153fe782559195c8ed988a3b",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/InspectRange.java",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/InspectRange.java",
+      "source_sha256": "114ed2257c902ebb238692285654ff6c0c37309ccbb173aded7dde90580b128b",
+      "integrated_sha256": "114ed2257c902ebb238692285654ff6c0c37309ccbb173aded7dde90580b128b",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/reproduce.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/reproduce.py",
+      "source_sha256": "a7d7a9cb994761f8affa27277664bcedd6a0147c16d5bb27e4a36d59a39e0bbd",
+      "integrated_sha256": "680f4939d3e02cfa256460fe42d7e77fde70721ee0f888485af442b76f1a85e6",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/run_enum_scout.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/encoding-scout/run_enum_scout.py",
+      "source_sha256": "d548c48eb39465b18a359e98774da6cc0db208117b093e005988f5bfc385b998",
+      "integrated_sha256": "40c3afde3b0cf20595ed71deeead2eb14fdca80ea485deb8db7d75178c10c85d",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/imdb-scaled/run_imdb_scaled.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/imdb-scaled/run_imdb_scaled.py",
+      "source_sha256": "4ab43d048af3eabd2c479dd0a583a8ef5a5391309ad2e6f6ca78a8e753c68f08",
+      "integrated_sha256": "35b537022ad94618b5f9c41049b6ee19ee8608e56e3fcd3d201dcb7f5a796620",
+      "role": "code",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/scaling-20261027/imdb-scaled/test_imdb_scaled.py",
+      "target": "lve-ljt-pilot-20261027/scaling-20261027/imdb-scaled/test_imdb_scaled.py",
+      "source_sha256": "aab68c050b409ab22d75a0efa4704fa9520e489fe757b6b21ca7caa181fcfecd",
+      "integrated_sha256": "8e59b41bf736fb080a6a8b3342cf1c8ed53a2298c453433e7299902789bba7fa",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "lve-ljt-pilot-20261027/test_pilot.py",
+      "target": "lve-ljt-pilot-20261027/test_pilot.py",
+      "source_sha256": "983fed8c1d271922c7d47c469babeeeaffcefb76b860eb0da0168506ed808786",
+      "integrated_sha256": "fa482adc94f247109256bc9ab1e3643643685faa1245e5e0cd5f4f35c18e5d81",
+      "role": "test",
+      "modified": true
+    },
+    {
+      "source": "run_odsq_batch.py",
+      "target": "run_odsq_batch.py",
+      "source_sha256": "4558aafc4b5c4e5e3cc04ec20221cad20264cd2dab6de36d194f6744773d0a9f",
+      "integrated_sha256": "4558aafc4b5c4e5e3cc04ec20221cad20264cd2dab6de36d194f6744773d0a9f",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "run_odsq_diagnostics.py",
+      "target": "run_odsq_diagnostics.py",
+      "source_sha256": "6c909a633128e078150fb444118acd373a81ccb6bd0df872805fd61688c9a290",
+      "integrated_sha256": "6c909a633128e078150fb444118acd373a81ccb6bd0df872805fd61688c9a290",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "run_odsq_recovery.py",
+      "target": "run_odsq_recovery.py",
+      "source_sha256": "37866c6075687869135250e793059e52290e31cf19b17e4270429b4888733e33",
+      "integrated_sha256": "37866c6075687869135250e793059e52290e31cf19b17e4270429b4888733e33",
+      "role": "code",
+      "modified": false
+    },
+    {
+      "source": "selection.json",
+      "target": "selection.json",
+      "source_sha256": "ece2f4759b667ab05143df869711a368620d8a5c5eb61fa8898d192a4487df9a",
+      "integrated_sha256": "ece2f4759b667ab05143df869711a368620d8a5c5eb61fa8898d192a4487df9a",
+      "role": "config",
+      "modified": false
+    },
+    {
+      "source": "test_odsq_diagnostics.py",
+      "target": "test_odsq_diagnostics.py",
+      "source_sha256": "8dbc88d60d0fd93139f02ace1b058786222ce503221204f2b723a116bb918ad0",
+      "integrated_sha256": "8dbc88d60d0fd93139f02ace1b058786222ce503221204f2b723a116bb918ad0",
+      "role": "test",
+      "modified": false
+    }
+  ]
+}

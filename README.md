@@ -290,6 +290,12 @@ then `ganak` on `PATH`. Lifted algorithms discover Ganak through `GANAK` or
 `PATH` for their pair-factor backend; if Ganak is unavailable or times out,
 they automatically use the installed PySDD backend instead.
 
+## AAAI-27 paper reproduction
+
+Use the [AAAI-27 benchmark guide](benchmarks/README.md) to reproduce the four
+paper figures from the recorded data, rerun the 336-instance benchmark and
+planner ablation, and run the BP diagnostics and LVE/LJT comparisons.
+
 ## Development
 
 To implement and register another solver, see

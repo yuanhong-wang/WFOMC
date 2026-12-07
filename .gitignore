@@ -144,3 +144,20 @@ exp/
 .claude/
 .DS_Store
 /benchmark-results/
+
+# Local agent workspace and planning documents
+/.agents/
+/.codex/
+/.cursor/
+/.gemini/
+/.aider.chat.history.md
+/.aider.input.history
+/.cursorrules
+/.github/copilot-instructions.md
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/task_plan.md
+/docs/plans/
+/docs/superpowers/
+/docs/architecture-review-2026-07-10.md

@@ -1,0 +1,4291 @@
+{
+  "schema_version": 1,
+  "purpose": "Deterministic historical-data selection for reviewer oDsq timing, reuse and width experiments",
+  "algorithm": "boundary-profile",
+  "historical_result_commit": "3107031fb30c27690582e3b557edd106cf086fa7",
+  "historical_aggregation_summary": {
+    "path": "bp-draft/experiment-results/paper-performance-summary.json",
+    "sha256": "99400fa87896ec153f9f93c4c233ac6a859a811e9644facaa0b9418f5fc82519",
+    "expected_raw_repetitions": 3,
+    "source_hashes_verified": true
+  },
+  "sources": [
+    {
+      "path": "bp-draft/experiment-results/paper-core-additional-2x/results.csv",
+      "sha256": "c25ff4c26e85ee8b2e864fd7458976ca6fa84bd1cd8c312718e01a9680d293d6",
+      "commit": [
+        "3107031fb30c27690582e3b557edd106cf086fa7"
+      ],
+      "protocol": [
+        "cold-stop"
+      ],
+      "repetitions_per_row": [
+        2
+      ],
+      "rows": 1008
+    },
+    {
+      "path": "bp-draft/experiment-results/paper-core/results.csv",
+      "sha256": "c88c4891dd9dbb78420296968cb67c0ba9772b3677c4ec04e3ec042f3e1a1b93",
+      "commit": [
+        "3107031fb30c27690582e3b557edd106cf086fa7"
+      ],
+      "protocol": [
+        "cold-stop"
+      ],
+      "repetitions_per_row": [
+        1
+      ],
+      "rows": 453
+    },
+    {
+      "path": "bp-draft/experiment-results/typed-sparse-interaction/results.csv",
+      "sha256": "5d1a1da05191594f58486670a8bae0ecf91df3a19a645c19a3abeabcaac36a05",
+      "commit": [
+        "3107031fb30c27690582e3b557edd106cf086fa7"
+      ],
+      "protocol": [
+        "cold-stop"
+      ],
+      "repetitions_per_row": [
+        1
+      ],
+      "rows": 147
+    },
+    {
+      "path": "bp-draft/experiment-results/new-paper-cases/results.csv",
+      "sha256": "1b7d0a4a597499a367d32eb875b3c07403741da95dbb3e8802ab0516d5fe062b",
+      "commit": [
+        "3107031fb30c27690582e3b557edd106cf086fa7"
+      ],
+      "protocol": [
+        "cold-stop"
+      ],
+      "repetitions_per_row": [
+        1
+      ],
+      "rows": 234
+    },
+    {
+      "path": "bp-draft/experiment-results/paper-new-mln-additional-1x/results.csv",
+      "sha256": "2b888e5fc72f98adee9a98bd4013906eaebf58c9351228964887d30edbd34c37",
+      "commit": [
+        "3107031fb30c27690582e3b557edd106cf086fa7"
+      ],
+      "protocol": [
+        "cold-stop"
+      ],
+      "repetitions_per_row": [
+        1
+      ],
+      "rows": 174
+    }
+  ],
+  "selection_rule": {
+    "successful_domain": "Every contributing batch has status ok, repetitions sum to 3, and exactly 3 raw solver_time_samples_s values are present. Median is computed from those three samples, not from batch medians.",
+    "historical_median_threshold_s": 2,
+    "when_at_least_three_domains_meet_threshold": "Use all successful domains with historical median <= 2 s as eligible domains.",
+    "fallback_when_fewer_than_three_domains_meet_threshold": "Take the three successful domains with smallest (historical_median_s, domain_size), record an exception, then sort them by domain_size.",
+    "three_point_selection": "After sorting eligible domains by ascending domain_size, select indices 0, floor(length/2), and length-1; the middle is the upper middle for even length.",
+    "width_checks": "Use the smallest and largest domain sizes of each family in the complete historical paper grid, including historically failed or skipped sizes. Extract structural widths only; do not run numerical DP."
+  },
+  "family_count": 28,
+  "timing_domain_count": 84,
+  "requested_repetitions_per_protocol": 3,
+  "timing_protocols": [
+    "cold",
+    "tree-reuse",
+    "template-reuse-if-valid"
+  ],
+  "runtime_budget_proxy": {
+    "basis": "Historical cold end-to-end medians only. Reused-protocol timings are unknown; using the cold median for every protocol is a planning proxy, not a measured reuse cost or a guaranteed upper bound. Excludes process startup, new instrumentation, structural width-only checks, optional validation, and hardware/version changes.",
+    "sum_historical_medians_one_pass_s": 128.1640705037862,
+    "three_repetitions_one_protocol_s": 384.4922115113586,
+    "three_repetitions_cold_and_tree_reuse_s": 768.9844230227172,
+    "three_repetitions_all_three_protocols_if_template_reuse_valid_s": 1153.4766345340759,
+    "template_reuse_validity": "Must be verified per family/domain before running or aggregating that protocol.",
+    "exception_families": [
+      "4-edge-disjoint-perfect-matchings",
+      "derangements",
+      "properly-3-coloured-undirected-3-regular",
+      "properly-4-coloured-undirected-2-regular",
+      "typed-cycle-relation-k8",
+      "undirected-3-regular"
+    ]
+  },
+  "families": [
+    {
+      "family": "2-edge-disjoint-perfect-matchings",
+      "historical_grid_domains": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        150,
+        200,
+        250,
+        300,
+        400
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.03441418893635273,
+          "historical_samples_s": [
+            0.03467797301709652,
+            0.010730309411883354,
+            0.03441418893635273
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.12260091211646795,
+          "historical_samples_s": [
+            0.12583808600902557,
+            0.10254996456205845,
+            0.12260091211646795
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.6309269210323691,
+          "historical_samples_s": [
+            0.6525715049356222,
+            0.6296193189918995,
+            0.6309269210323691
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 2.3872972913086414,
+          "historical_samples_s": [
+            2.405507382005453,
+            2.3872972913086414,
+            2.3310318160802126
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 5.867761926725507,
+          "historical_samples_s": [
+            5.887841245159507,
+            5.867761926725507,
+            5.6959527572616935
+          ]
+        },
+        {
+          "domain_size": 150,
+          "historical_median_s": 29.633638659492135,
+          "historical_samples_s": [
+            30.540585098788142,
+            29.633638659492135,
+            29.133247887715697
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 96.66483428888023,
+          "historical_samples_s": [
+            96.66483428888023,
+            97.01952486857772,
+            94.87968325987458
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 236.50963425822556,
+          "historical_samples_s": [
+            236.50963425822556,
+            236.8143010865897,
+            232.21159640233964
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 300,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 400,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_historical_medians_s": [
+        0.03441418893635273,
+        0.12260091211646795,
+        0.6309269210323691
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        400
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.7879420220851898
+    },
+    {
+      "family": "3-edge-disjoint-perfect-matchings",
+      "historical_grid_domains": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 10,
+          "historical_median_s": 0.15222836937755346,
+          "historical_samples_s": [
+            0.15476594306528568,
+            0.12082142010331154,
+            0.15222836937755346
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 0.17307256534695625,
+          "historical_samples_s": [
+            0.18142494931817055,
+            0.14193830080330372,
+            0.17307256534695625
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 0.21540859527885914,
+          "historical_samples_s": [
+            0.21540859527885914,
+            0.1851989608258009,
+            0.21876707673072815
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 0.31213077064603567,
+          "historical_samples_s": [
+            0.3333597742021084,
+            0.3021832946687937,
+            0.31213077064603567
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 0.5004172269254923,
+          "historical_samples_s": [
+            0.5005377028137445,
+            0.4694369416683912,
+            0.5004172269254923
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.8663707468658686,
+          "historical_samples_s": [
+            0.8910372722893953,
+            0.8663707468658686,
+            0.84132319688797
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_median_s": 1.4692840371280909,
+          "historical_samples_s": [
+            1.501775460317731,
+            1.4692840371280909,
+            1.4290001867339015
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 2.450029546394944,
+          "historical_samples_s": [
+            2.450029546394944,
+            2.498805398121476,
+            2.3508665673434734
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_median_s": 3.906060628592968,
+          "historical_samples_s": [
+            3.947869274765253,
+            3.906060628592968,
+            3.8875420289114118
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_median_s": 6.173649193719029,
+          "historical_samples_s": [
+            6.173649193719029,
+            6.195190820842981,
+            6.156538172625005
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 9.741601064801216,
+          "historical_samples_s": [
+            9.758243253454566,
+            9.741601064801216,
+            9.567875317297876
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "selected_domains": [
+        10,
+        16,
+        22
+      ],
+      "selected_historical_medians_s": [
+        0.15222836937755346,
+        0.31213077064603567,
+        1.4692840371280909
+      ],
+      "exception": null,
+      "width_check_domains": [
+        10,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.93364317715168
+    },
+    {
+      "family": "4-edge-disjoint-perfect-matchings",
+      "historical_grid_domains": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.5242008566856384,
+          "historical_samples_s": [
+            0.5242008566856384,
+            0.4497265350073576,
+            20.28278288524598
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 2.073691038414836,
+          "historical_samples_s": [
+            2.073691038414836,
+            2.030148820951581,
+            21.880050238221884
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 9.088189121335745,
+          "historical_samples_s": [
+            8.62993217073381,
+            9.088189121335745,
+            28.139637694694102
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 39.31227371096611,
+          "historical_samples_s": [
+            37.350530911237,
+            39.31227371096611,
+            57.70514905359596
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 175.49115468002856,
+          "historical_samples_s": [
+            164.2164961770177,
+            175.49115468002856,
+            184.22142377123237
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 16,
+          "historical_batch_statuses": [
+            "memory",
+            "memory"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_historical_medians_s": [
+        0.5242008566856384,
+        2.073691038414836,
+        9.088189121335745
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 1,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        6,
+        16
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 11.68608101643622
+    },
+    {
+      "family": "academic-advising",
+      "historical_grid_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.13971461914479733,
+          "historical_samples_s": [
+            0.13971461914479733,
+            0.11613913252949715,
+            0.14278562180697918
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.15610728599131107,
+          "historical_samples_s": [
+            0.15610728599131107,
+            0.1323309112340212,
+            0.1646153051406145
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.2245421428233385,
+          "historical_samples_s": [
+            0.2245421428233385,
+            0.19921797886490822,
+            0.22954842634499073
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 0.4349804278463125,
+          "historical_samples_s": [
+            0.4349804278463125,
+            0.4072563499212265,
+            0.44672810658812523
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 1.008338576182723,
+          "historical_samples_s": [
+            1.008338576182723,
+            0.9936066158115864,
+            1.0345841199159622
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 2.4130213540047407,
+          "historical_samples_s": [
+            2.4130213540047407,
+            2.399767057970166,
+            2.475396264344454
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 5.496655002236366,
+          "historical_samples_s": [
+            5.496655002236366,
+            5.477340634912252,
+            5.63530214317143
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 11.826473031193018,
+          "historical_samples_s": [
+            11.826473031193018,
+            11.797381127253175,
+            12.106929706409574
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 24.056235786527395,
+          "historical_samples_s": [
+            24.00518591143191,
+            24.056235786527395,
+            24.507608141750097
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 22,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "selected_domains": [
+        4,
+        8,
+        12
+      ],
+      "selected_historical_medians_s": [
+        0.13971461914479733,
+        0.2245421428233385,
+        1.008338576182723
+      ],
+      "exception": null,
+      "width_check_domains": [
+        4,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.3725953381508589
+    },
+    {
+      "family": "derangements",
+      "historical_grid_domains": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.16030487697571516,
+          "historical_samples_s": [
+            0.16391406022012234,
+            0.13600236549973488,
+            0.16030487697571516
+          ]
+        },
+        {
+          "domain_size": 75,
+          "historical_median_s": 0.748298310674727,
+          "historical_samples_s": [
+            0.7549171429127455,
+            0.728396462276578,
+            0.748298310674727
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 2.2935621459037066,
+          "historical_samples_s": [
+            2.3089031539857388,
+            2.2935382071882486,
+            2.2935621459037066
+          ]
+        },
+        {
+          "domain_size": 125,
+          "historical_median_s": 5.286110194399953,
+          "historical_samples_s": [
+            5.286110194399953,
+            5.308515848591924,
+            5.234608052298427
+          ]
+        },
+        {
+          "domain_size": 150,
+          "historical_median_s": 13.318026103079319,
+          "historical_samples_s": [
+            13.318026103079319,
+            13.366780722513795,
+            13.258682447485626
+          ]
+        },
+        {
+          "domain_size": 175,
+          "historical_median_s": 24.34450664743781,
+          "historical_samples_s": [
+            24.34450664743781,
+            24.434570664539933,
+            24.254932647570968
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 43.1520292814821,
+          "historical_samples_s": [
+            43.1520292814821,
+            43.203329391777515,
+            42.97037226241082
+          ]
+        },
+        {
+          "domain_size": 225,
+          "historical_median_s": 69.51006413437426,
+          "historical_samples_s": [
+            69.51006413437426,
+            69.56560849770904,
+            68.92040637414902
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 105.30608825199306,
+          "historical_samples_s": [
+            105.30608825199306,
+            105.49122298881412,
+            104.71034766547382
+          ]
+        },
+        {
+          "domain_size": 275,
+          "historical_median_s": 171.82287031784654,
+          "historical_samples_s": [
+            173.44792641699314,
+            171.82287031784654,
+            171.30832738988101
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_median_s": 254.8275062199682,
+          "historical_samples_s": [
+            254.98456975631416,
+            254.8275062199682,
+            252.20363208465278
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        50,
+        75,
+        100
+      ],
+      "selected_domains": [
+        50,
+        75,
+        100
+      ],
+      "selected_historical_medians_s": [
+        0.16030487697571516,
+        0.748298310674727,
+        2.2935621459037066
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 2,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        50,
+        300
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 3.2021653335541487
+    },
+    {
+      "family": "endofunctions",
+      "historical_grid_domains": [
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.07479634135961533,
+          "historical_samples_s": [
+            0.07479634135961533,
+            0.0506203044205904,
+            0.0776384100317955
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.3164731655269861,
+          "historical_samples_s": [
+            0.4053627699613571,
+            0.2961059007793665,
+            0.3164731655269861
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 1.064593417569995,
+          "historical_samples_s": [
+            1.0766797214746475,
+            1.064593417569995,
+            1.0612154230475426
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 2.5576176960021257,
+          "historical_samples_s": [
+            2.5576176960021257,
+            2.5751478001475334,
+            2.4934210339561105
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 4.955253625288606,
+          "historical_samples_s": [
+            5.20086302049458,
+            4.955253625288606,
+            4.844581144861877
+          ]
+        },
+        {
+          "domain_size": 140,
+          "historical_median_s": 9.892333280295134,
+          "historical_samples_s": [
+            9.892333280295134,
+            10.06682526692748,
+            9.86920789256692
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_median_s": 17.14195131137967,
+          "historical_samples_s": [
+            17.14195131137967,
+            17.255877263844013,
+            16.858069327659905
+          ]
+        },
+        {
+          "domain_size": 180,
+          "historical_median_s": 27.26551730558276,
+          "historical_samples_s": [
+            27.454864501953125,
+            27.26551730558276,
+            26.262633743695915
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 41.19238271936774,
+          "historical_samples_s": [
+            41.19238271936774,
+            41.34758975915611,
+            40.85511761717498
+          ]
+        },
+        {
+          "domain_size": 220,
+          "historical_median_s": 58.78136147465557,
+          "historical_samples_s": [
+            58.65611386485398,
+            59.160409078001976,
+            58.78136147465557
+          ]
+        },
+        {
+          "domain_size": 240,
+          "historical_median_s": 85.79398808814585,
+          "historical_samples_s": [
+            85.79398808814585,
+            86.22030800394714,
+            85.42211465351284
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        40,
+        60,
+        80
+      ],
+      "selected_domains": [
+        40,
+        60,
+        80
+      ],
+      "selected_historical_medians_s": [
+        0.07479634135961533,
+        0.3164731655269861,
+        1.064593417569995
+      ],
+      "exception": null,
+      "width_check_domains": [
+        40,
+        240
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.4558629244565964
+    },
+    {
+      "family": "friends-smokers",
+      "historical_grid_domains": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.03437489178031683,
+          "historical_samples_s": [
+            0.035379985347390175,
+            0.011839615181088448,
+            0.03437489178031683
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.12891640234738588,
+          "historical_samples_s": [
+            0.13044739328324795,
+            0.10647649690508842,
+            0.12891640234738588
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.5744462450966239,
+          "historical_samples_s": [
+            0.5808844044804573,
+            0.5567512419074774,
+            0.5744462450966239
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 1.985663346014917,
+          "historical_samples_s": [
+            2.0094034392386675,
+            1.9829851649701595,
+            1.985663346014917
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 5.546555342152715,
+          "historical_samples_s": [
+            5.601586086675525,
+            5.546555342152715,
+            5.537546658888459
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 13.269960470497608,
+          "historical_samples_s": [
+            13.293783348053694,
+            13.269960470497608,
+            13.162630080245435
+          ]
+        },
+        {
+          "domain_size": 140,
+          "historical_median_s": 28.277542985975742,
+          "historical_samples_s": [
+            28.303734358400106,
+            28.277542985975742,
+            27.97544209100306
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 160,
+          "historical_batch_statuses": [
+            "timeout",
+            "ok"
+          ]
+        },
+        {
+          "domain_size": 180,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "ok"
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "ok"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "selected_domains": [
+        20,
+        60,
+        80
+      ],
+      "selected_historical_medians_s": [
+        0.03437489178031683,
+        0.5744462450966239,
+        1.985663346014917
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        200
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.5944844828918576
+    },
+    {
+      "family": "id2-gene-regulation",
+      "historical_grid_domains": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 2,
+          "historical_median_s": 0.22834405861794949,
+          "historical_samples_s": [
+            0.22834405861794949,
+            0.193619130179286,
+            0.28691568225622177
+          ]
+        },
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.23301269859075546,
+          "historical_samples_s": [
+            0.23301269859075546,
+            0.20394122786819935,
+            0.23983703553676605
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.2839265391230583,
+          "historical_samples_s": [
+            0.2839265391230583,
+            0.25249454379081726,
+            0.2941020131111145
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.5676964856684208,
+          "historical_samples_s": [
+            0.5676964856684208,
+            0.535640424117446,
+            0.5693042166531086
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 1.7157242130488157,
+          "historical_samples_s": [
+            1.7157242130488157,
+            1.684660665690899,
+            1.7442642599344254
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 5.849980624392629,
+          "historical_samples_s": [
+            5.849980624392629,
+            5.814769061282277,
+            5.927413746714592
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 18.79933895356953,
+          "historical_samples_s": [
+            18.782066714018583,
+            18.79933895356953,
+            19.528010675683618
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 56.12425253726542,
+          "historical_samples_s": [
+            56.12425253726542,
+            56.05278415605426,
+            58.36612035147846
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 154.28017086349428,
+          "historical_samples_s": [
+            154.28017086349428,
+            154.24092155508697,
+            156.72157325595617
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 20,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "selected_domains": [
+        2,
+        6,
+        10
+      ],
+      "selected_historical_medians_s": [
+        0.22834405861794949,
+        0.2839265391230583,
+        1.7157242130488157
+      ],
+      "exception": null,
+      "width_check_domains": [
+        2,
+        22
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.2279948107898235
+    },
+    {
+      "family": "imdb-worked-under-fo2",
+      "historical_grid_domains": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 2,
+          "historical_median_s": 0.07069556415081024,
+          "historical_samples_s": [
+            0.07069556415081024,
+            0.04271146282553673,
+            0.07479624450206757
+          ]
+        },
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.07053626514971256,
+          "historical_samples_s": [
+            0.07053626514971256,
+            0.04429940693080425,
+            0.08104964345693588
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.07194336503744125,
+          "historical_samples_s": [
+            0.07194336503744125,
+            0.04182870872318745,
+            0.07578510232269764
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.07574617303907871,
+          "historical_samples_s": [
+            0.07574617303907871,
+            0.04604133777320385,
+            0.07870498299598694
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 0.08962256461381912,
+          "historical_samples_s": [
+            0.08962256461381912,
+            0.06705531477928162,
+            0.09437467716634274
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 0.12792832404375076,
+          "historical_samples_s": [
+            0.12792832404375076,
+            0.10562201961874962,
+            0.1350174006074667
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 0.3722438048571348,
+          "historical_samples_s": [
+            0.3722438048571348,
+            0.34502239525318146,
+            0.3795580882579088
+          ]
+        },
+        {
+          "domain_size": 32,
+          "historical_median_s": 1.1065761260688305,
+          "historical_samples_s": [
+            1.1065761260688305,
+            1.0882263127714396,
+            1.1287550739943981
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 40,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 48,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 56,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 64,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 72,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 96,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 112,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 128,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 144,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        24,
+        32
+      ],
+      "selected_domains": [
+        2,
+        12,
+        32
+      ],
+      "selected_historical_medians_s": [
+        0.07069556415081024,
+        0.08962256461381912,
+        1.1065761260688305
+      ],
+      "exception": null,
+      "width_check_domains": [
+        2,
+        160
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.2668942548334599
+    },
+    {
+      "family": "loopless-digraph-without-isolates",
+      "historical_grid_domains": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.024935266003012657,
+          "historical_samples_s": [
+            0.024935266003012657,
+            0.0023893192410469055,
+            0.025673859752714634
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 0.025122424587607384,
+          "historical_samples_s": [
+            0.02619430609047413,
+            0.002942783758044243,
+            0.025122424587607384
+          ]
+        },
+        {
+          "domain_size": 150,
+          "historical_median_s": 0.02699444070458412,
+          "historical_samples_s": [
+            0.02699444070458412,
+            0.0037816613912582397,
+            0.027478025294840336
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 0.028549717739224434,
+          "historical_samples_s": [
+            0.028549717739224434,
+            0.005007762461900711,
+            0.029841776937246323
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 0.030934439972043037,
+          "historical_samples_s": [
+            0.030934439972043037,
+            0.0061505865305662155,
+            0.031927275471389294
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_median_s": 0.033905623480677605,
+          "historical_samples_s": [
+            0.033905623480677605,
+            0.008095422759652138,
+            0.03505031671375036
+          ]
+        },
+        {
+          "domain_size": 350,
+          "historical_median_s": 0.03691016510128975,
+          "historical_samples_s": [
+            0.03691016510128975,
+            0.010383853688836098,
+            0.0384266534820199
+          ]
+        },
+        {
+          "domain_size": 400,
+          "historical_median_s": 0.04109746403992176,
+          "historical_samples_s": [
+            0.04109746403992176,
+            0.013956205919384956,
+            0.04257445503026247
+          ]
+        },
+        {
+          "domain_size": 450,
+          "historical_median_s": 0.047198448330163956,
+          "historical_samples_s": [
+            0.047198448330163956,
+            0.017600972205400467,
+            0.04867437481880188
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 500,
+          "historical_batch_statuses": [
+            "timeout",
+            "ok"
+          ]
+        },
+        {
+          "domain_size": 550,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "ok"
+          ]
+        },
+        {
+          "domain_size": 600,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "ok"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450
+      ],
+      "selected_domains": [
+        50,
+        250,
+        450
+      ],
+      "selected_historical_medians_s": [
+        0.024935266003012657,
+        0.030934439972043037,
+        0.047198448330163956
+      ],
+      "exception": null,
+      "width_check_domains": [
+        50,
+        600
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.10306815430521965
+    },
+    {
+      "family": "permutations",
+      "historical_grid_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        125
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.03686508722603321,
+          "historical_samples_s": [
+            0.03686508722603321,
+            0.013825803995132446,
+            0.04057184420526028
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.060724733397364616,
+          "historical_samples_s": [
+            0.060724733397364616,
+            0.037023961544036865,
+            0.06439027469605207
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.12250045873224735,
+          "historical_samples_s": [
+            0.12250045873224735,
+            0.09868940338492393,
+            0.13248604536056519
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.2772513572126627,
+          "historical_samples_s": [
+            0.2772513572126627,
+            0.2544712759554386,
+            0.3010628977790475
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.5732267741113901,
+          "historical_samples_s": [
+            0.5732267741113901,
+            0.5512457955628633,
+            0.605903442017734
+          ]
+        },
+        {
+          "domain_size": 70,
+          "historical_median_s": 1.1296250894665718,
+          "historical_samples_s": [
+            1.1296250894665718,
+            1.1108787953853607,
+            1.1505691269412637
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 1.9278003126382828,
+          "historical_samples_s": [
+            1.9278003126382828,
+            1.9079505894333124,
+            2.01919172052294
+          ]
+        },
+        {
+          "domain_size": 90,
+          "historical_median_s": 3.0031920950859785,
+          "historical_samples_s": [
+            3.0031920950859785,
+            2.9913634099066257,
+            3.0569497402757406
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 4.601570270955563,
+          "historical_samples_s": [
+            4.5981489811092615,
+            4.601570270955563,
+            4.673163548111916
+          ]
+        },
+        {
+          "domain_size": 110,
+          "historical_median_s": 6.5456729512661695,
+          "historical_samples_s": [
+            6.510833825916052,
+            6.5456729512661695,
+            6.618523393757641
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 9.1570746563375,
+          "historical_samples_s": [
+            9.077605340629816,
+            9.1570746563375,
+            9.226101881824434
+          ]
+        },
+        {
+          "domain_size": 125,
+          "historical_median_s": 10.577003734186292,
+          "historical_samples_s": [
+            10.482648128643632,
+            10.577003734186292,
+            10.649323751218617
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "selected_domains": [
+        20,
+        50,
+        80
+      ],
+      "selected_historical_medians_s": [
+        0.03686508722603321,
+        0.2772513572126627,
+        1.9278003126382828
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        125
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.2419167570769787
+    },
+    {
+      "family": "properly-2-coloured-graph",
+      "historical_grid_domains": [
+        100,
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 100,
+          "historical_median_s": 0.0419585257768631,
+          "historical_samples_s": [
+            0.04309718683362007,
+            0.01768450438976288,
+            0.0419585257768631
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 0.18712908402085304,
+          "historical_samples_s": [
+            0.18861515447497368,
+            0.14507735334336758,
+            0.18712908402085304
+          ]
+        },
+        {
+          "domain_size": 500,
+          "historical_median_s": 1.1694716028869152,
+          "historical_samples_s": [
+            1.1809224411845207,
+            1.032052168622613,
+            1.1694716028869152
+          ]
+        },
+        {
+          "domain_size": 750,
+          "historical_median_s": 4.620166840963066,
+          "historical_samples_s": [
+            4.774145068600774,
+            4.269266080111265,
+            4.620166840963066
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 1000,
+          "historical_batch_statuses": [
+            "memory",
+            "memory"
+          ]
+        },
+        {
+          "domain_size": 1250,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 1500,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 1750,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 2000,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        100,
+        250,
+        500
+      ],
+      "selected_domains": [
+        100,
+        250,
+        500
+      ],
+      "selected_historical_medians_s": [
+        0.0419585257768631,
+        0.18712908402085304,
+        1.1694716028869152
+      ],
+      "exception": null,
+      "width_check_domains": [
+        100,
+        2000
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.3985592126846313
+    },
+    {
+      "family": "properly-3-coloured-graph",
+      "historical_grid_domains": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.032912785187363625,
+          "historical_samples_s": [
+            0.03764323145151138,
+            0.010765137150883675,
+            0.032912785187363625
+          ]
+        },
+        {
+          "domain_size": 75,
+          "historical_median_s": 0.04097830504179001,
+          "historical_samples_s": [
+            0.0416914913803339,
+            0.018733922392129898,
+            0.04097830504179001
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 0.0529605271294713,
+          "historical_samples_s": [
+            0.05382861942052841,
+            0.032850923016667366,
+            0.0529605271294713
+          ]
+        },
+        {
+          "domain_size": 125,
+          "historical_median_s": 0.07206677552312613,
+          "historical_samples_s": [
+            0.07776933535933495,
+            0.05640163645148277,
+            0.07206677552312613
+          ]
+        },
+        {
+          "domain_size": 150,
+          "historical_median_s": 0.09861678164452314,
+          "historical_samples_s": [
+            0.10940046049654484,
+            0.07862294837832451,
+            0.09861678164452314
+          ]
+        },
+        {
+          "domain_size": 175,
+          "historical_median_s": 0.14414642937481403,
+          "historical_samples_s": [
+            0.21582591906189919,
+            0.11018079333007336,
+            0.14414642937481403
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 0.19624467007815838,
+          "historical_samples_s": [
+            0.19624467007815838,
+            0.1590105090290308,
+            0.19790289737284184
+          ]
+        },
+        {
+          "domain_size": 225,
+          "historical_median_s": 0.26304289139807224,
+          "historical_samples_s": [
+            0.26304289139807224,
+            0.22458996437489986,
+            0.26794753782451153
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 0.35179949179291725,
+          "historical_samples_s": [
+            0.35537817887961864,
+            0.31699347868561745,
+            0.35179949179291725
+          ]
+        },
+        {
+          "domain_size": 275,
+          "historical_median_s": 0.4660844150930643,
+          "historical_samples_s": [
+            0.4660844150930643,
+            0.4228686951100826,
+            0.4668665733188391
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_median_s": 0.6143320519477129,
+          "historical_samples_s": [
+            0.6143320519477129,
+            0.5686000343412161,
+            0.6200317656621337
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "selected_domains": [
+        50,
+        175,
+        300
+      ],
+      "selected_historical_medians_s": [
+        0.032912785187363625,
+        0.14414642937481403,
+        0.6143320519477129
+      ],
+      "exception": null,
+      "width_check_domains": [
+        50,
+        300
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.7913912665098906
+    },
+    {
+      "family": "properly-3-coloured-undirected-3-regular",
+      "historical_grid_domains": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 6,
+          "historical_median_s": 12.06794680468738,
+          "historical_samples_s": [
+            12.06794680468738,
+            12.43884140625596,
+            11.922024433501065
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 12.380728652700782,
+          "historical_samples_s": [
+            12.380728652700782,
+            12.903584420681,
+            11.798328538425267
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 12.2896559946239,
+          "historical_samples_s": [
+            12.2896559946239,
+            13.24497097544372,
+            11.882668590173125
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 12.886155927553773,
+          "historical_samples_s": [
+            13.11871961504221,
+            12.886155927553773,
+            12.318359334021807
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 13.236008817330003,
+          "historical_samples_s": [
+            13.236008817330003,
+            13.930440999567509,
+            12.887984331697226
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 15.473102698102593,
+          "historical_samples_s": [
+            15.473102698102593,
+            16.25029855966568,
+            14.843481950461864
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 19.044839680194855,
+          "historical_samples_s": [
+            20.737783670425415,
+            19.044839680194855,
+            19.001028398051858
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 28.439610285684466,
+          "historical_samples_s": [
+            28.439610285684466,
+            28.585652645677328,
+            27.476273261010647
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_median_s": 45.90819391235709,
+          "historical_samples_s": [
+            45.90819391235709,
+            46.004542445763946,
+            44.565943732857704
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 79.80735623091459,
+          "historical_samples_s": [
+            79.80735623091459,
+            81.24929923191667,
+            76.3565278686583
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_median_s": 135.3378022927791,
+          "historical_samples_s": [
+            139.0878014434129,
+            135.3378022927791,
+            134.04080272838473
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_median_s": 236.17100998200476,
+          "historical_samples_s": [
+            236.17100998200476,
+            239.4253508951515,
+            234.97178688272834
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_historical_medians_s": [
+        12.06794680468738,
+        12.380728652700782,
+        12.2896559946239
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 0,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        6,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 36.73833145201206
+    },
+    {
+      "family": "properly-4-coloured-graph",
+      "historical_grid_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        150
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.03014175407588482,
+          "historical_samples_s": [
+            0.036852311342954636,
+            0.02011701464653015,
+            0.03014175407588482
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.031167191453278065,
+          "historical_samples_s": [
+            0.03719021752476692,
+            0.021417731419205666,
+            0.031167191453278065
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.03278479725122452,
+          "historical_samples_s": [
+            0.03770306892693043,
+            0.0261096004396677,
+            0.03278479725122452
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.03472501691430807,
+          "historical_samples_s": [
+            0.06562206335365772,
+            0.01681656576693058,
+            0.03472501691430807
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.038391624577343464,
+          "historical_samples_s": [
+            0.07258255407214165,
+            0.0177909042686224,
+            0.038391624577343464
+          ]
+        },
+        {
+          "domain_size": 70,
+          "historical_median_s": 0.04168671928346157,
+          "historical_samples_s": [
+            0.06363142654299736,
+            0.021076396107673645,
+            0.04168671928346157
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 0.05550502799451351,
+          "historical_samples_s": [
+            0.06937147676944733,
+            0.026189278811216354,
+            0.05550502799451351
+          ]
+        },
+        {
+          "domain_size": 90,
+          "historical_median_s": 0.06086724251508713,
+          "historical_samples_s": [
+            0.07505979016423225,
+            0.03197440318763256,
+            0.06086724251508713
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 0.06669638678431511,
+          "historical_samples_s": [
+            0.07829313538968563,
+            0.03159184381365776,
+            0.06669638678431511
+          ]
+        },
+        {
+          "domain_size": 110,
+          "historical_median_s": 0.07348702196031809,
+          "historical_samples_s": [
+            0.07787293568253517,
+            0.039017435163259506,
+            0.07348702196031809
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 0.0812759269028902,
+          "historical_samples_s": [
+            0.09821363352239132,
+            0.05895732715725899,
+            0.0812759269028902
+          ]
+        },
+        {
+          "domain_size": 130,
+          "historical_median_s": 0.09103468060493469,
+          "historical_samples_s": [
+            0.11563227325677872,
+            0.07260545901954174,
+            0.09103468060493469
+          ]
+        },
+        {
+          "domain_size": 150,
+          "historical_median_s": 0.11936457641422749,
+          "historical_samples_s": [
+            0.12192877009510994,
+            0.08265703544020653,
+            0.11936457641422749
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        150
+      ],
+      "selected_domains": [
+        20,
+        80,
+        150
+      ],
+      "selected_historical_medians_s": [
+        0.03014175407588482,
+        0.05550502799451351,
+        0.11936457641422749
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        150
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.20501135848462582
+    },
+    {
+      "family": "properly-4-coloured-undirected-2-regular",
+      "historical_grid_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 4,
+          "historical_median_s": 11.212909177877009,
+          "historical_samples_s": [
+            11.182970564812422,
+            11.290323672816157,
+            11.212909177877009
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 11.216193307191133,
+          "historical_samples_s": [
+            11.216193307191133,
+            11.287293462082744,
+            11.1807656371966
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 11.387189043685794,
+          "historical_samples_s": [
+            11.387189043685794,
+            11.53953331708908,
+            11.177181866951287
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 11.347582189366221,
+          "historical_samples_s": [
+            11.347582189366221,
+            11.611775709316134,
+            11.219738826155663
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 11.497865485958755,
+          "historical_samples_s": [
+            11.494551111012697,
+            11.618343103677034,
+            11.497865485958755
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 11.524818250909448,
+          "historical_samples_s": [
+            11.524818250909448,
+            11.602301072329283,
+            11.475366584956646
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 11.546358900144696,
+          "historical_samples_s": [
+            11.483460089191794,
+            11.546358900144696,
+            11.568573283962905
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 11.664737727493048,
+          "historical_samples_s": [
+            11.664737727493048,
+            11.776348350569606,
+            11.499609348364174
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 11.913995884358883,
+          "historical_samples_s": [
+            11.913995884358883,
+            12.151119474321604,
+            11.799968465231359
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_median_s": 12.426576111465693,
+          "historical_samples_s": [
+            12.45059897005558,
+            12.426576111465693,
+            12.306785431690514
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 12.809429336339235,
+          "historical_samples_s": [
+            12.809429336339235,
+            12.834114581346512,
+            12.651502390392125
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_median_s": 13.682828874327242,
+          "historical_samples_s": [
+            13.561082417145371,
+            13.722375381737947,
+            13.682828874327242
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_median_s": 14.951269958168268,
+          "historical_samples_s": [
+            14.951269958168268,
+            15.044842636212707,
+            14.781195325776935
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 16.695842212066054,
+          "historical_samples_s": [
+            16.695842212066054,
+            17.022116074338555,
+            16.62950126826763
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        4,
+        6,
+        10
+      ],
+      "selected_domains": [
+        4,
+        6,
+        10
+      ],
+      "selected_historical_medians_s": [
+        11.212909177877009,
+        11.216193307191133,
+        11.347582189366221
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 0,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        4,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 33.776684674434364
+    },
+    {
+      "family": "properly-4-coloured-undirected-3-regular",
+      "historical_grid_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.20252779312431812,
+          "historical_samples_s": [
+            0.20252779312431812,
+            0.17007882706820965,
+            0.20861104037612677
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.2106046723201871,
+          "historical_samples_s": [
+            0.21402636915445328,
+            0.18774298392236233,
+            0.2106046723201871
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.266225952655077,
+          "historical_samples_s": [
+            0.2668982017785311,
+            0.266225952655077,
+            0.2636678284034133
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 0.4010507194325328,
+          "historical_samples_s": [
+            0.4036200977861881,
+            0.3936426695436239,
+            0.4010507194325328
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 0.8017792943865061,
+          "historical_samples_s": [
+            0.8092007040977478,
+            0.7676588762551546,
+            0.8017792943865061
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 1.7677696868777275,
+          "historical_samples_s": [
+            1.768629778176546,
+            1.7677696868777275,
+            1.7573289601132274
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 3.9954176861792803,
+          "historical_samples_s": [
+            3.9954176861792803,
+            4.10572274774313,
+            3.977524111047387
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 8.8815141543746,
+          "historical_samples_s": [
+            8.8815141543746,
+            9.481963630765676,
+            8.560957764275372
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 18.61148275062442,
+          "historical_samples_s": [
+            18.61148275062442,
+            19.562963264063,
+            17.835460236296058
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_median_s": 36.38870668038726,
+          "historical_samples_s": [
+            36.38870668038726,
+            38.05403297767043,
+            35.530378193594515
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 71.23839638195932,
+          "historical_samples_s": [
+            71.23839638195932,
+            72.51837665401399,
+            67.75857587344944
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_median_s": 129.0820044092834,
+          "historical_samples_s": [
+            129.0820044092834,
+            135.20165828056633,
+            124.83955001737922
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_median_s": 229.56597845815122,
+          "historical_samples_s": [
+            229.56597845815122,
+            244.75285347923636,
+            223.34683780837804
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "selected_domains": [
+        4,
+        10,
+        14
+      ],
+      "selected_historical_medians_s": [
+        0.20252779312431812,
+        0.4010507194325328,
+        1.7677696868777275
+      ],
+      "exception": null,
+      "width_check_domains": [
+        4,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.3713481994345784
+    },
+    {
+      "family": "properly-4-coloured-undirected-4-regular",
+      "historical_grid_domains": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.34455351904034615,
+          "historical_samples_s": [
+            0.34455351904034615,
+            0.32102484814822674,
+            0.35446911212056875
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.6150403022766113,
+          "historical_samples_s": [
+            0.6493241712450981,
+            0.6150403022766113,
+            0.5987807549536228
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 1.9228616263717413,
+          "historical_samples_s": [
+            1.9380084294825792,
+            1.9228616263717413,
+            1.7806342411786318
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 6.7059939708560705,
+          "historical_samples_s": [
+            6.7059939708560705,
+            6.747692229226232,
+            6.696749375201762
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 24.54300781711936,
+          "historical_samples_s": [
+            24.54300781711936,
+            25.166418813169003,
+            24.118528028018773
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 80.03656218573451,
+          "historical_samples_s": [
+            80.03656218573451,
+            82.54121767170727,
+            79.93981186114252
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 241.73158205859363,
+          "historical_samples_s": [
+            241.73158205859363,
+            253.02390292473137,
+            238.25537514779717
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 20,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_domains": [
+        6,
+        8,
+        10
+      ],
+      "selected_historical_medians_s": [
+        0.34455351904034615,
+        0.6150403022766113,
+        1.9228616263717413
+      ],
+      "exception": null,
+      "width_check_domains": [
+        6,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.8824554476886988
+    },
+    {
+      "family": "properly-5-coloured-graph",
+      "historical_grid_domains": [
+        16,
+        24,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 16,
+          "historical_median_s": 0.03333551995456219,
+          "historical_samples_s": [
+            0.03333551995456219,
+            0.010297780856490135,
+            0.03670177794992924
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 0.034572407603263855,
+          "historical_samples_s": [
+            0.034572407603263855,
+            0.011243771761655807,
+            0.03541420213878155
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.0353260338306427,
+          "historical_samples_s": [
+            0.0353260338306427,
+            0.012310666963458061,
+            0.03677240572869778
+          ]
+        },
+        {
+          "domain_size": 35,
+          "historical_median_s": 0.036446355283260345,
+          "historical_samples_s": [
+            0.036446355283260345,
+            0.013314871117472649,
+            0.03746842872351408
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.03776661865413189,
+          "historical_samples_s": [
+            0.03776661865413189,
+            0.014521241188049316,
+            0.03846171032637358
+          ]
+        },
+        {
+          "domain_size": 45,
+          "historical_median_s": 0.03901323117315769,
+          "historical_samples_s": [
+            0.03901323117315769,
+            0.01586170680820942,
+            0.03967133164405823
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 0.04070938564836979,
+          "historical_samples_s": [
+            0.04070938564836979,
+            0.017402634024620056,
+            0.041275531984865665
+          ]
+        },
+        {
+          "domain_size": 55,
+          "historical_median_s": 0.042254311963915825,
+          "historical_samples_s": [
+            0.042254311963915825,
+            0.019273528829216957,
+            0.042942656204104424
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.04450862482190132,
+          "historical_samples_s": [
+            0.04450862482190132,
+            0.021516816690564156,
+            0.04559681564569473
+          ]
+        },
+        {
+          "domain_size": 65,
+          "historical_median_s": 0.046554574742913246,
+          "historical_samples_s": [
+            0.046554574742913246,
+            0.023617751896381378,
+            0.04720078408718109
+          ]
+        },
+        {
+          "domain_size": 70,
+          "historical_median_s": 0.049175526946783066,
+          "historical_samples_s": [
+            0.049175526946783066,
+            0.0258527509868145,
+            0.049537752754986286
+          ]
+        },
+        {
+          "domain_size": 75,
+          "historical_median_s": 0.05187749769538641,
+          "historical_samples_s": [
+            0.05203854478895664,
+            0.028307054191827774,
+            0.05187749769538641
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        16,
+        24,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "selected_domains": [
+        16,
+        50,
+        75
+      ],
+      "selected_historical_medians_s": [
+        0.03333551995456219,
+        0.04070938564836979,
+        0.05187749769538641
+      ],
+      "exception": null,
+      "width_check_domains": [
+        16,
+        75
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.12592240329831839
+    },
+    {
+      "family": "properly-5-coloured-undirected-3-regular",
+      "historical_grid_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.24747532606124878,
+          "historical_samples_s": [
+            0.2755421008914709,
+            0.19797560758888721,
+            0.24747532606124878
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.2746497616171837,
+          "historical_samples_s": [
+            0.2746497616171837,
+            0.22383172251284122,
+            0.27485131844878197
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.3485285583883524,
+          "historical_samples_s": [
+            0.3485285583883524,
+            0.2989697754383087,
+            0.3526635719463229
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 0.5671210139989853,
+          "historical_samples_s": [
+            0.5671210139989853,
+            0.5230312254279852,
+            0.5713579142466187
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 1.1636157892644405,
+          "historical_samples_s": [
+            1.1636157892644405,
+            1.1407179962843657,
+            1.172278014011681
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 2.7183619029819965,
+          "historical_samples_s": [
+            2.704789003357291,
+            2.730837820097804,
+            2.7183619029819965
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 6.224967895075679,
+          "historical_samples_s": [
+            6.0929108913987875,
+            6.292249843478203,
+            6.224967895075679
+          ]
+        },
+        {
+          "domain_size": 18,
+          "historical_median_s": 13.557628192938864,
+          "historical_samples_s": [
+            13.472693398594856,
+            14.019838597625494,
+            13.557628192938864
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 28.404855359345675,
+          "historical_samples_s": [
+            28.404855359345675,
+            29.82086086086929,
+            28.16247120220214
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_median_s": 56.3278420958668,
+          "historical_samples_s": [
+            55.97209020704031,
+            58.75915936939418,
+            56.3278420958668
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 107.7320875544101,
+          "historical_samples_s": [
+            106.70599880255759,
+            112.49218797124922,
+            107.7320875544101
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_median_s": 198.23078516498208,
+          "historical_samples_s": [
+            197.05173291824758,
+            207.70762239396572,
+            198.23078516498208
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 28,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "selected_domains": [
+        4,
+        8,
+        12
+      ],
+      "selected_historical_medians_s": [
+        0.24747532606124878,
+        0.3485285583883524,
+        1.1636157892644405
+      ],
+      "exception": null,
+      "width_check_domains": [
+        4,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.7596196737140417
+    },
+    {
+      "family": "typed-asymmetric-relation-k8",
+      "historical_grid_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        80,
+        100,
+        120,
+        160,
+        200,
+        240,
+        300
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.18330380506813526,
+          "historical_samples_s": [
+            0.18330380506813526,
+            0.1575415339320898,
+            0.18732432648539543
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.36193360947072506,
+          "historical_samples_s": [
+            0.36193360947072506,
+            0.33535831794142723,
+            0.366641853004694
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.7969317082315683,
+          "historical_samples_s": [
+            0.8184484355151653,
+            0.7717671729624271,
+            0.7969317082315683
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 1.7056114114820957,
+          "historical_samples_s": [
+            1.656898133456707,
+            1.7056114114820957,
+            1.7925128554925323
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 3.185654904693365,
+          "historical_samples_s": [
+            3.185654904693365,
+            3.1365015413612127,
+            3.329928402788937
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 10.13871786929667,
+          "historical_samples_s": [
+            10.056567046791315,
+            10.13871786929667,
+            10.252950579859316
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 24.066146168857813,
+          "historical_samples_s": [
+            24.066146168857813,
+            26.115263303741813,
+            23.646262037567794
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 51.87353860028088,
+          "historical_samples_s": [
+            51.875859294086695,
+            50.6551120094955,
+            51.87353860028088
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_median_s": 202.166037209332,
+          "historical_samples_s": [
+            202.166037209332,
+            203.20992610417306,
+            195.14289709739387
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 200,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 240,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "selected_domains": [
+        20,
+        40,
+        50
+      ],
+      "selected_historical_medians_s": [
+        0.18330380506813526,
+        0.7969317082315683,
+        1.7056114114820957
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        300
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.6858469247817993
+    },
+    {
+      "family": "typed-cycle-relation-k8",
+      "historical_grid_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.2818254306912422,
+          "historical_samples_s": [
+            0.28863302804529667,
+            0.2818254306912422,
+            0.27404956333339214
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.8203989248722792,
+          "historical_samples_s": [
+            0.8405667915940285,
+            0.7714117988944054,
+            0.8203989248722792
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 2.224793564528227,
+          "historical_samples_s": [
+            2.2604143787175417,
+            2.224793564528227,
+            2.196008346043527
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 5.030709318816662,
+          "historical_samples_s": [
+            5.1619943249970675,
+            5.030709318816662,
+            4.888111826963723
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 10.184544709511101,
+          "historical_samples_s": [
+            10.825554369017482,
+            9.873429806903005,
+            10.184544709511101
+          ]
+        },
+        {
+          "domain_size": 70,
+          "historical_median_s": 19.45397093705833,
+          "historical_samples_s": [
+            19.534582322463393,
+            19.45397093705833,
+            18.488134634681046
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 32.26976859383285,
+          "historical_samples_s": [
+            32.64610671065748,
+            32.26976859383285,
+            31.60886481963098
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 80.1138651072979,
+          "historical_samples_s": [
+            80.1138651072979,
+            81.05293889530003,
+            79.58270180597901
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 165.55544703640044,
+          "historical_samples_s": [
+            165.55544703640044,
+            168.1663390211761,
+            165.0503466166556
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 140,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 180,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        30,
+        40
+      ],
+      "selected_domains": [
+        20,
+        30,
+        40
+      ],
+      "selected_historical_medians_s": [
+        0.2818254306912422,
+        0.8203989248722792,
+        2.224793564528227
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 2,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        20,
+        200
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 3.3270179200917482
+    },
+    {
+      "family": "typed-path-relation-k8",
+      "historical_grid_domains": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        160,
+        200,
+        250,
+        300,
+        400,
+        500
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.16160601936280727,
+          "historical_samples_s": [
+            0.16054024733603,
+            0.16939188353717327,
+            0.16160601936280727
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.4153142813593149,
+          "historical_samples_s": [
+            0.4153142813593149,
+            0.4459164272993803,
+            0.39877586625516415
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 1.028322122991085,
+          "historical_samples_s": [
+            1.0219897385686636,
+            1.028322122991085,
+            1.1012842981144786
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 2.2858051899820566,
+          "historical_samples_s": [
+            2.279392249882221,
+            2.317683883011341,
+            2.2858051899820566
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 4.455537156201899,
+          "historical_samples_s": [
+            4.325102562084794,
+            4.458432048559189,
+            4.455537156201899
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 7.780644658952951,
+          "historical_samples_s": [
+            7.724573507905006,
+            7.780644658952951,
+            7.801347178407013
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_median_s": 21.30657401494682,
+          "historical_samples_s": [
+            21.30657401494682,
+            21.45888014510274,
+            20.814482395537198
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 46.25923418626189,
+          "historical_samples_s": [
+            46.25923418626189,
+            46.84704769216478,
+            45.22840012423694
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 103.5223057679832,
+          "historical_samples_s": [
+            102.97399678453803,
+            103.5223057679832,
+            104.85356619115919
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_median_s": 215.73187191970646,
+          "historical_samples_s": [
+            215.1922161579132,
+            219.72394367307425,
+            215.73187191970646
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 400,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 500,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_historical_medians_s": [
+        0.16160601936280727,
+        0.4153142813593149,
+        1.028322122991085
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        500
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.6052424237132072
+    },
+    {
+      "family": "typed-tree-relation-k8",
+      "historical_grid_domains": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        160,
+        200,
+        250,
+        300,
+        400,
+        500
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.15829701535403728,
+          "historical_samples_s": [
+            0.15829701535403728,
+            0.16870377399027348,
+            0.1535377698019147
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.3535259738564491,
+          "historical_samples_s": [
+            0.3535259738564491,
+            0.36566671915352345,
+            0.35181943606585264
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.9082049988210201,
+          "historical_samples_s": [
+            0.9082049988210201,
+            0.9175119884312153,
+            0.8788074282929301
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 1.9531460255384445,
+          "historical_samples_s": [
+            1.9531460255384445,
+            1.976989135146141,
+            1.945115271024406
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 3.78462035022676,
+          "historical_samples_s": [
+            3.78462035022676,
+            3.783257069066167,
+            3.8471983270719647
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 6.7004923820495605,
+          "historical_samples_s": [
+            6.71352169290185,
+            6.7004923820495605,
+            6.495824014768004
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_median_s": 17.261890469118953,
+          "historical_samples_s": [
+            17.155659472569823,
+            17.415793735533953,
+            17.261890469118953
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 37.535200292244554,
+          "historical_samples_s": [
+            37.535200292244554,
+            37.93014877848327,
+            36.76707346457988
+          ]
+        },
+        {
+          "domain_size": 250,
+          "historical_median_s": 85.08159556053579,
+          "historical_samples_s": [
+            85.08159556053579,
+            85.73486427403986,
+            84.26153521519154
+          ]
+        },
+        {
+          "domain_size": 300,
+          "historical_median_s": 180.77314917743206,
+          "historical_samples_s": [
+            180.77314917743206,
+            185.7902204003185,
+            179.46399883087724
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 400,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 500,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "selected_domains": [
+        20,
+        60,
+        80
+      ],
+      "selected_historical_medians_s": [
+        0.15829701535403728,
+        0.9082049988210201,
+        1.9531460255384445
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        500
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 3.019648039713502
+    },
+    {
+      "family": "undirected-2-regular",
+      "historical_grid_domains": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.033377505838871,
+          "historical_samples_s": [
+            0.033377505838871,
+            0.010713811963796616,
+            0.03410765063017607
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 0.11659745313227177,
+          "historical_samples_s": [
+            0.11659745313227177,
+            0.10427001863718033,
+            0.11723301000893116
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 0.5842111902311444,
+          "historical_samples_s": [
+            0.6095122508704662,
+            0.5609298869967461,
+            0.5842111902311444
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 2.0515700597316027,
+          "historical_samples_s": [
+            2.0515700597316027,
+            2.04494883492589,
+            2.0541402818635106
+          ]
+        },
+        {
+          "domain_size": 100,
+          "historical_median_s": 4.891793355345726,
+          "historical_samples_s": [
+            4.916603431105614,
+            4.891793355345726,
+            4.876877046190202
+          ]
+        },
+        {
+          "domain_size": 120,
+          "historical_median_s": 9.857031313702464,
+          "historical_samples_s": [
+            9.857031313702464,
+            10.024816444143653,
+            9.787312657572329
+          ]
+        },
+        {
+          "domain_size": 140,
+          "historical_median_s": 19.873832415789366,
+          "historical_samples_s": [
+            20.010960252955556,
+            19.873832415789366,
+            19.23836888745427
+          ]
+        },
+        {
+          "domain_size": 160,
+          "historical_median_s": 33.85716330073774,
+          "historical_samples_s": [
+            33.85716330073774,
+            34.15549037232995,
+            33.16106225270778
+          ]
+        },
+        {
+          "domain_size": 180,
+          "historical_median_s": 52.48026504740119,
+          "historical_samples_s": [
+            52.81281607784331,
+            52.48026504740119,
+            51.7138354210183
+          ]
+        },
+        {
+          "domain_size": 200,
+          "historical_median_s": 82.97576962597668,
+          "historical_samples_s": [
+            82.97576962597668,
+            83.36418548040092,
+            81.43965359870344
+          ]
+        }
+      ],
+      "historical_rejected_domains": [],
+      "eligible_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_domains": [
+        20,
+        40,
+        60
+      ],
+      "selected_historical_medians_s": [
+        0.033377505838871,
+        0.11659745313227177,
+        0.5842111902311444
+      ],
+      "exception": null,
+      "width_check_domains": [
+        20,
+        200
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 0.7341861492022872
+    },
+    {
+      "family": "undirected-3-regular",
+      "historical_grid_domains": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.11493743024766445,
+          "historical_samples_s": [
+            0.11493743024766445,
+            0.09029180184006691,
+            0.11594102345407009
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_median_s": 0.7380539663136005,
+          "historical_samples_s": [
+            0.7380539663136005,
+            0.7137010637670755,
+            0.7384902127087116
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 3.559367817826569,
+          "historical_samples_s": [
+            3.5258930008858442,
+            3.6404677890241146,
+            3.559367817826569
+          ]
+        },
+        {
+          "domain_size": 50,
+          "historical_median_s": 11.66554356738925,
+          "historical_samples_s": [
+            11.66554356738925,
+            11.615841435268521,
+            11.714487629011273
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_median_s": 28.51542336307466,
+          "historical_samples_s": [
+            28.330600079149008,
+            28.51542336307466,
+            28.83278608508408
+          ]
+        },
+        {
+          "domain_size": 70,
+          "historical_median_s": 62.67732717934996,
+          "historical_samples_s": [
+            61.788808869197965,
+            62.863209400326014,
+            62.67732717934996
+          ]
+        },
+        {
+          "domain_size": 80,
+          "historical_median_s": 118.63991949148476,
+          "historical_samples_s": [
+            119.29591854847968,
+            118.63991949148476,
+            118.38478708453476
+          ]
+        },
+        {
+          "domain_size": 90,
+          "historical_median_s": 220.11656011268497,
+          "historical_samples_s": [
+            220.11656011268497,
+            223.94182213023305,
+            218.27314262278378
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 100,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        20,
+        30,
+        40
+      ],
+      "selected_domains": [
+        20,
+        30,
+        40
+      ],
+      "selected_historical_medians_s": [
+        0.11493743024766445,
+        0.7380539663136005,
+        3.559367817826569
+      ],
+      "exception": {
+        "reason": "fewer_than_three_successful_domains_with_historical_median_at_most_2_s",
+        "successful_domains_at_most_2_s": 2,
+        "fallback": "three smallest (historical_median_s, domain_size) pairs; then sort by domain_size"
+      },
+      "width_check_domains": [
+        20,
+        100
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 4.412359214387834
+    },
+    {
+      "family": "undirected-4-regular",
+      "historical_grid_domains": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        50,
+        52,
+        56,
+        60
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 12,
+          "historical_median_s": 0.08468488045036793,
+          "historical_samples_s": [
+            0.08468488045036793,
+            0.06203930079936981,
+            0.08488071337342262
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 0.26974509842693806,
+          "historical_samples_s": [
+            0.26974509842693806,
+            0.24650058709084988,
+            0.272345345467329
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_median_s": 0.9507315810769796,
+          "historical_samples_s": [
+            0.9507315810769796,
+            0.9317321050912142,
+            0.9641724983230233
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_median_s": 3.204358410090208,
+          "historical_samples_s": [
+            3.2145868688821793,
+            3.195002857595682,
+            3.204358410090208
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_median_s": 8.936417387798429,
+          "historical_samples_s": [
+            8.963905550539494,
+            8.936417387798429,
+            8.933621535077691
+          ]
+        },
+        {
+          "domain_size": 32,
+          "historical_median_s": 23.233220795169473,
+          "historical_samples_s": [
+            23.233220795169473,
+            23.497236721217632,
+            23.170293346978724
+          ]
+        },
+        {
+          "domain_size": 36,
+          "historical_median_s": 55.54855671711266,
+          "historical_samples_s": [
+            55.82112178951502,
+            55.54855671711266,
+            47.47609135508537
+          ]
+        },
+        {
+          "domain_size": 40,
+          "historical_median_s": 89.58700960874557,
+          "historical_samples_s": [
+            89.58700960874557,
+            89.78676878102124,
+            89.11896677780896
+          ]
+        },
+        {
+          "domain_size": 44,
+          "historical_median_s": 155.45940153300762,
+          "historical_samples_s": [
+            155.45940153300762,
+            157.77589175663888,
+            154.74861969985068
+          ]
+        },
+        {
+          "domain_size": 48,
+          "historical_median_s": 261.9335997160524,
+          "historical_samples_s": [
+            263.52552719786763,
+            261.9335997160524,
+            261.9104048330337
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 50,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 52,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 56,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 60,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        12,
+        16,
+        20
+      ],
+      "selected_domains": [
+        12,
+        16,
+        20
+      ],
+      "selected_historical_medians_s": [
+        0.08468488045036793,
+        0.26974509842693806,
+        0.9507315810769796
+      ],
+      "exception": null,
+      "width_check_domains": [
+        12,
+        60
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 1.3051615599542856
+    },
+    {
+      "family": "webkb-link-classification",
+      "historical_grid_domains": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "historical_successful_candidates": [
+        {
+          "domain_size": 4,
+          "historical_median_s": 0.3272681403905153,
+          "historical_samples_s": [
+            0.32560265250504017,
+            0.3272681403905153,
+            0.3282732702791691
+          ]
+        },
+        {
+          "domain_size": 6,
+          "historical_median_s": 0.34680640511214733,
+          "historical_samples_s": [
+            0.34680640511214733,
+            0.34548436291515827,
+            0.34802622720599174
+          ]
+        },
+        {
+          "domain_size": 8,
+          "historical_median_s": 0.4724075887352228,
+          "historical_samples_s": [
+            0.4838017299771309,
+            0.4724075887352228,
+            0.4171025361865759
+          ]
+        },
+        {
+          "domain_size": 10,
+          "historical_median_s": 0.676757337525487,
+          "historical_samples_s": [
+            0.6773469801992178,
+            0.676757337525487,
+            0.6638901177793741
+          ]
+        },
+        {
+          "domain_size": 12,
+          "historical_median_s": 1.3529605828225613,
+          "historical_samples_s": [
+            1.477905785664916,
+            1.3529605828225613,
+            1.3495262656360865
+          ]
+        },
+        {
+          "domain_size": 14,
+          "historical_median_s": 3.546379106119275,
+          "historical_samples_s": [
+            3.546379106119275,
+            3.7198018468916416,
+            3.0387906301766634
+          ]
+        },
+        {
+          "domain_size": 16,
+          "historical_median_s": 7.921798221766949,
+          "historical_samples_s": [
+            7.921798221766949,
+            7.996399903669953,
+            6.797066941857338
+          ]
+        }
+      ],
+      "historical_rejected_domains": [
+        {
+          "domain_size": 18,
+          "historical_batch_statuses": [
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "domain_size": 20,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 22,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 24,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 26,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 28,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        },
+        {
+          "domain_size": 30,
+          "historical_batch_statuses": [
+            "skipped-after-resource",
+            "skipped-after-resource"
+          ]
+        }
+      ],
+      "eligible_domains": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "selected_domains": [
+        4,
+        8,
+        12
+      ],
+      "selected_historical_medians_s": [
+        0.3272681403905153,
+        0.4724075887352228,
+        1.3529605828225613
+      ],
+      "exception": null,
+      "width_check_domains": [
+        4,
+        30
+      ],
+      "width_check_mode": "structural metadata only; do not run numerical DP",
+      "historical_median_sum_selected_s": 2.1526363119482994
+    }
+  ]
+}

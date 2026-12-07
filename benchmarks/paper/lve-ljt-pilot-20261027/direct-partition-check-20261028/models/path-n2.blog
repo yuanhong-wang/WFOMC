@@ -1,0 +1,7 @@
+// Path: no Probe, analytically marginalized E, ordered-pair factors.
+type Person;
+guaranteed Person p[2];
+random Boolean B0(Person);
+random Boolean B1(Person);
+random Boolean B2(Person);
+parfactor Person X, Person Y. MultiArrayPotential[[1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]] (B0(X), B1(X), B2(X), B0(Y), B1(Y), B2(Y));

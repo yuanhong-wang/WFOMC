@@ -1,0 +1,7 @@
+{
+  "friends-smokers": {"preflight": [2, 3], "domains": [4, 8, 16, 32, 64, 96, 128]},
+  "imdb-worked-under-fo2": {"preflight": [1, 2], "domains": [4, 8, 16, 32, 64, 128, 256]},
+  "id2-gene-regulation": {"preflight": [1, 2], "domains": [4, 8, 12, 16, 18]},
+  "academic-advising": {"preflight": [1, 2], "domains": [4, 8, 12, 16]},
+  "webkb-link-classification": {"preflight": [1, 2], "domains": [4, 8, 12, 16]}
+}

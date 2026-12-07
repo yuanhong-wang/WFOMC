@@ -1,0 +1,8 @@
+// Exact8 native range: c1..c7,NULL; NULL represents paper cell8.
+// path, E marginalized, no Probe.
+type Person;
+guaranteed Person p[8];
+type Cell;
+guaranteed Cell c[7];
+random Cell TypeOf(Person);
+parfactor Person X, Person Y. MultiArrayPotential[[1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]] (TypeOf(X), TypeOf(Y));

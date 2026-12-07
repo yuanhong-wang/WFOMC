@@ -1,0 +1,6 @@
+# The source inventory verifies bytes, including original line endings.
+*.py -text
+*.java -text
+*.blog -text
+*.json -text
+lve-ljt-pilot-20261027/fs-signed-skolem-20261027/GroundVerificationAdapter.java whitespace=-blank-at-eof

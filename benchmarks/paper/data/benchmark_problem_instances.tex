@@ -1,0 +1,292 @@
+\section{Benchmark Problem Instances}
+\label{app:benchmark-instances}
+
+This section gives the details of the benchmark problem instances used in our experiments.
+% A domain instance consists of one sentence and its literal weights, together with a domain size \(n\); within a family, only \(n\) changes.
+% The exact domain grids are recorded in the included experiment manifest, whose 336 case keys are authoritative.
+Unless stated otherwise, every predicate has positive and negative literal weights \((1,1)\).
+We use the abbreviations
+\begin{align*}
+  \operatorname{Irr}(R)&:=\forall x\,\neg R(x,x),\\
+  \operatorname{Sym}(R)&:=\forall x\forall y\,
+      (R(x,y)\rightarrow R(y,x)),\\
+  \operatorname{One}(A_1,\ldots,A_k)&:=
+      \left(\bigvee_{i=1}^{k}A_i\right)
+      \land\bigwedge_{1\leq i<j\leq k}\neg(A_i\land A_j).
+\end{align*}
+
+\subsection{Sparse-Interaction Families}
+
+These four synthetic families isolate the composition structure exploited by BP-DP.
+For each cell interaction graph \(H\), introduce unary cell-indicator predicates \(C_1,\ldots,C_8\) and one binary predicate \(E\).
+The eight valid cells are fixed by requiring exactly one cell indicator to hold for every element:
+\[
+  \operatorname{Cells}_8:=
+  \forall x\,\operatorname{One}
+  (C_1(x),\ldots,C_8(x)).
+\]
+For an unordered cell pair \(\{i,j\}\), define
+\begin{align*}
+  D_{ij}(x,y):=
+  {}&(C_i(x)\land C_j(y))\lor(C_j(x)\land C_i(y)),\\
+  \mathcal A_H(x,y):=
+  {}&\bigvee_{\{i,j\}\in E(H)}D_{ij}(x,y).
+\end{align*}
+The complete input sentence is
+\begin{align*}
+  \Gamma_H:={}&
+  \operatorname{Cells}_8
+  \land\operatorname{Irr}(E)
+  \land\operatorname{Sym}(E)\\
+  &{}\land\forall x\forall y\,
+     (E(x,y)\rightarrow\mathcal A_H(x,y)).
+\end{align*}
+Thus an \(E\)-atom may be true only between adjacent cells in \(H\), while every allowed \(E\)-atom remains unconstrained.
+% All literal weights are one, so the pair interaction is two for an adjacent cell pair and one for a nonadjacent cell pair.
+\cref{tab:supp-sparse-inputs} shows the exact edge sets for the four sparse-interaction families, where $i\!-\!j$ denotes the unordered edge \(\{i,j\}\).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Interaction graphs for the four sparse-interaction families}
+  \label{tab:supp-sparse-inputs}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lp{0.75\textwidth}@{}}
+    \toprule
+    Family & Exact edge set \(E(H)\) \\
+    \midrule
+    Cell path &
+    \(\{1\!-\!2,2\!-\!3,3\!-\!4,4\!-\!5,5\!-\!6,6\!-\!7,7\!-\!8\}\) \\
+    Cell binary tree &
+    \(\{1\!-\!2,1\!-\!3,2\!-\!4,2\!-\!5,3\!-\!6,3\!-\!7,4\!-\!8\}\) \\
+    Cell cycle &
+    \(\{1\!-\!2,2\!-\!3,3\!-\!4,4\!-\!5,5\!-\!6,6\!-\!7,7\!-\!8,8\!-\!1\}\) \\
+    Cell asymmetric &
+    \(\{1\!-\!2,1\!-\!5,1\!-\!6,1\!-\!7,
+    2\!-\!4,2\!-\!5,2\!-\!7,3\!-\!4,3\!-\!5,3\!-\!7,
+    4\!-\!6,4\!-\!7,5\!-\!7,5\!-\!8,6\!-\!7,6\!-\!8,7\!-\!8\}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% The sentence and interaction graph remain fixed as \(n\) grows.
+% The useful aggregations are nevertheless decomposition-dependent: cells that have different global interaction rows can acquire the same boundary profile at an internal node.
+
+\subsection{Combinatorial Structures}
+
+The following 19 families are based on the combinatorial benchmark suites studied in the \fastwfomc{}~\citep{van2021faster} and \textsc{Incremental3}~\citep{sun_fast_2026} papers.
+They comprise standard counting problems together with coupled colour--degree variants.
+To state their original \ctwo{} inputs compactly, let
+{\small
+\begin{align*}
+  \operatorname{Out}_1(R)&:=\forall x\exists^{=1}y\,R(x,y),\\
+  \operatorname{In}_1(R)&:=\forall y\exists^{=1}x\,R(x,y),\\
+  \operatorname{Reg}_d(E)&:=
+      \operatorname{Irr}(E)\land\operatorname{Sym}(E)\\
+      &\quad{}\land\forall x\exists^{=d}y\,E(x,y),\\
+  \operatorname{Proper}_c(E,\boldsymbol C)&:=
+      \operatorname{Irr}(E)\land\operatorname{Sym}(E)\\
+      &\quad{}\land\forall x\,
+      \operatorname{One}(C_1(x),\ldots,C_c(x))\\
+      &\quad{}\land\forall x\forall y
+      \left(E(x,y)\rightarrow\bigwedge_{i=1}^{c}\neg(C_i(x)\land C_i(y))\right),\\
+  \operatorname{DisjointPM}_k(\boldsymbol E)&:=
+      \bigwedge_{i=1}^{k}\operatorname{Reg}_1(E_i)\\
+      &\quad{}\land\bigwedge_{1\leq i<j\leq k}
+      \forall x\forall y
+      \bigl(\neg E_i(x,y)\lor\neg E_j(x,y)\bigr).
+\end{align*}
+}
+
+\cref{tab:supp-original-sentences} gives every original \ctwo{} sentence before the \ufotwo{} reduction and fixes all family parameters.
+% All of these original inputs have unit literal weights.
+As stated in the main text, BP-DP and \fastwfomc{} use the same reduction~\citep{toth2024complexity} to \ufotwo{}, whereas \textsc{Incremental3} evaluates the original \ctwo{} input.
+% The reduction uses signed unary Skolem predicates and cardinality constraints.
+% When a degree-\(d\) constraint is represented by \(d\) labelled neighbour slots, the raw result is divided by \((d!)^n\); this is an exact encoding correction, not an approximation.
+
+\begin{table*}[t]
+  \centering
+  \caption{Original \ctwo{} inputs for the combinatorial benchmark}
+  \label{tab:supp-original-sentences}
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{@{}p{0.4\textwidth}p{0.25\textwidth}p{0.35\textwidth}@{}}
+    \toprule
+    Family and parameters & Original input sentence & Counted structures \\
+    \midrule
+    Permutations &
+    \(\operatorname{Out}_1(P)\land\operatorname{In}_1(P)\) &
+    Bijections. \\
+    Endofunctions &
+    \(\operatorname{Out}_1(F)\) &
+    Total endofunctions. \\
+    Derangements &
+    \(\operatorname{Irr}(F)\land
+      \operatorname{Out}_1(F)\land\operatorname{In}_1(F)\) &
+    Fixed-point-free permutations. \\
+    Loopless digraphs without isolates &
+    \(\operatorname{Irr}(E)\land
+      \forall x\exists y\,(E(x,y)\lor E(y,x))\) &
+    Directed graphs with no isolated vertex. \\
+    Properly \(c\)-coloured graphs, \(c\in\{2,3,4,5\}\) &
+    \(\operatorname{Proper}_c(E,\boldsymbol C)\) &
+    Simple graphs with a labelled proper colouring. \\
+    \(d\)-regular graphs, \(d\in\{2,3,4\}\) &
+    \(\operatorname{Reg}_d(E)\) &
+    Simple undirected regular graphs. \\
+    \(k\) edge-disjoint perfect matchings, \(k\in\{2,3,4\}\) &
+    \(\operatorname{DisjointPM}_k(\boldsymbol E)\) &
+    Ordered tuples of edge-disjoint perfect matchings. \\
+    Properly \(c\)-coloured \(d\)-regular graphs,
+    \((c,d)\in\{(3,3),(4,3),(5,3),(4,2),(4,4)\}\) &
+    \(\operatorname{Proper}_c(E,\boldsymbol C)
+      \land\operatorname{Reg}_d(E)\) &
+    Graphs satisfying both colour and degree constraints. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Relational Models}
+
+This group contains the native Friends--Smokers WFOMC input and four weighted MLN inputs.
+For the MLNs, a line \(\theta:\phi(\boldsymbol x)\) assigns a factor \(e^\theta\) to each grounding that satisfies \(\phi\), and a factor \(1\) otherwise.
+The implementation realizes this convention with a fresh feature predicate \(A_\phi(\boldsymbol x)\), the hard definition \(A_\phi(\boldsymbol x)\leftrightarrow\phi(\boldsymbol x)\), and literal weights \((e^\theta,1)\).
+All free variables shown below are universally closed, and all base predicates retain unit literal weights.
+
+\paragraph{Friends--Smokers.}
+Let \(F(x,y)\) mean that \(x\) and \(y\) are friends, let \(S(x)\) mean that \(x\) smokes, and let \(A(x,y)\) be the weighted feature.
+The exact native WFOMC input is
+\begin{align*}
+  \Gamma_{\mathrm{FS}}={}&
+  \operatorname{Irr}(F)\land\operatorname{Sym}(F)
+  \land\forall x\exists y\,F(x,y)\\
+  &{}\land\forall x\forall y
+  \left[A(x,y)\leftrightarrow\bigl((F(x,y)\land S(x))\rightarrow S(y)\bigr)
+  \right],
+\end{align*}
+with \((w(A),\bar w(A))=(2.7,1)\).
+
+\paragraph{IMDB WorkedUnder.}
+The MLN borrowed from \citet{mihalkova2007mapping}:
+\[
+\begin{array}{r@{\ :\ }l}
+1.5 & \mathsf{Director}(x)\lor\mathsf{Actor}(x),\\
+0.1 & \mathsf{MovieMember}(y,x)\lor\neg\mathsf{Director}(x),\\
+1.3 & \neg\mathsf{WorkedUnder}(x,y)\lor\neg\mathsf{Director}(x).
+\end{array}
+\]
+There are no additional hard formulas.
+The source MLN has separate person and movie domains; the benchmark flattens them to the single finite domain used by all three evaluators.
+
+\paragraph{ID2 gene regulation.}
+This MLN contains a hard rule:
+\[
+  \forall x\,
+  \operatorname{One}
+  (\mathsf{SiID2Level3}(x),\mathsf{SiID2Other}(x)).
+\]
+The two soft formulas adapted from the learned rules reported by \citet{brouard2013learning} are
+\begin{align*}
+1.00:\quad&
+\mathsf{PlasmaMembrane}(y)\land
+\mathsf{SiID2Level3}(y)\\[-1mm]
+&{}\land\mathsf{SiID2Level3}(x)
+\rightarrow\mathsf{Regulates}(x,y),\\
+1.00:\quad&
+\mathsf{CellProliferation}(y)\\[-1mm]
+&{}\land\mathsf{NegativeRegulationCellProliferation}(x)\\[-1mm]
+&{}\rightarrow\mathsf{Regulates}(x,y).
+\end{align*}
+Attribute values absent from this fragment are represented by \(\mathsf{SiID2Other}\).
+Because the paper does not report individual numerical weights for these displayed rules, the benchmark normalizes both to \(1.00\) and adds no other priors.
+
+\paragraph{Academic Advising.}
+This MLN is adapted from the UW-CSE academic-department model used by \citet{richardson2006markov}; it retains the student/faculty roles, advising relation, and research-area organization of the source model.
+The following reduced formulas and their weights are benchmark-specific.
+The MLN contains the hard rules
+\begin{align*}
+\Gamma_{\mathrm{AA}}^{\mathrm{hard}}:={}&
+\forall x\,\operatorname{One}\bigl(
+  \mathsf{Faculty}(x),\mathsf{Student}(x)\bigr)\\
+&{}\land\forall x\,\operatorname{One}\bigl(
+  \mathsf{AI}(x),\mathsf{Systems}(x),\\[-1mm]
+&\hspace{19mm}
+   \mathsf{Theory}(x),\mathsf{Graphics}(x)\bigr)\\
+&{}\land\operatorname{Irr}(\mathsf{Advises})\\
+&{}\land\forall x\forall y\,
+  \bigl(\mathsf{Advises}(x,y)\rightarrow\\[-1mm]
+&\hspace{20mm}
+  (\mathsf{Faculty}(x)\land\mathsf{Student}(y))\bigr).
+\end{align*}
+Its binary soft formulas are
+\[
+\begin{array}{r@{\ :\ }l}
+-0.40 & \mathsf{Advises}(x,y),\\
+1.45 & \mathsf{Advises}(x,y)\land\mathsf{AI}(x)
+        \rightarrow\mathsf{AI}(y),\\
+1.10 & \mathsf{Advises}(x,y)\land\mathsf{Systems}(x)
+        \rightarrow\mathsf{Systems}(y),\\
+0.85 & \mathsf{Advises}(x,y)\land\mathsf{Theory}(x)
+        \rightarrow\mathsf{Theory}(y),\\
+0.65 & \mathsf{Advises}(x,y)\land\mathsf{Graphics}(x)
+        \rightarrow\mathsf{Graphics}(y).
+\end{array}
+\]
+The unary soft formulas are \(\theta:P(x)\), with
+\[
+\begin{gathered}
+\begin{array}{c|rr}
+P & \mathsf{Faculty} & \mathsf{Student}\\
+\hline
+\theta & 0.18 & -0.12
+\end{array}\\[1mm]
+\begin{array}{c|rrrr}
+P & \mathsf{AI} & \mathsf{Systems} & \mathsf{Theory} & \mathsf{Graphics}\\
+\hline
+\theta & 0.16 & 0.07 & -0.04 & -0.11
+\end{array}
+\end{gathered}
+\]
+
+\paragraph{WebKB link classification.}
+This MLN is from the WebKB collective webpage-classification model of \citet{taskar2002discriminative}, which couples webpage labels through hyperlinks.
+The source model uses five labels---student, faculty, course, project, and other---whereas our benchmark uses the following eight-class vocabulary and benchmark-specific formulas and weights.
+Let
+\begin{align*}
+\boldsymbol K:=(&\mathsf{Student},\mathsf{Faculty},
+\mathsf{Staff},\mathsf{Department},\\[-1mm]
+&\mathsf{Course},\mathsf{Project},
+\mathsf{Publication},\mathsf{Other}).
+\end{align*}
+The hard input is
+\[
+  \Gamma_{\mathrm{WebKB}}^{\mathrm{hard}}=
+  \forall x\,\operatorname{One}(K_1(x),\ldots,K_8(x))
+  \land\operatorname{Irr}(\mathsf{Links}).
+\]
+Its link prior and six class-transition formulas are
+\[
+\begin{array}{r@{\ :\ }l}
+-0.30 & \mathsf{Links}(x,y),\\
+1.15 & \mathsf{Department}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Faculty}(y),\\
+0.80 & \mathsf{Department}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Staff}(y),\\
+1.20 & \mathsf{Department}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Course}(y),\\
+1.35 & \mathsf{Student}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Course}(y),\\
+1.05 & \mathsf{Faculty}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Publication}(y),\\
+0.95 & \mathsf{Project}(x)\land\mathsf{Links}(x,y)
+        \rightarrow\mathsf{Publication}(y).
+\end{array}
+\]
+The unary soft formulas are \(\theta:K_i(x)\), in the displayed class order, with
+\begin{align*}
+  \boldsymbol\theta={}&
+  (0.13,0.17,-0.03,0.06,0.21,0.02,-0.08,-0.16).
+\end{align*}
+
+% These relational inputs contain several feature weights and, for Academic Advising and WebKB, unequal local cell weights.
+% They therefore test boundary profile aggregation beyond global equal-weight cell mergers.
